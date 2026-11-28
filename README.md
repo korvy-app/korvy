@@ -15,6 +15,14 @@ Website: [korvy.app](https://korvy.app)
   recognizer, natural offline voices (sherpa-onnx), and the power button.
 - Device stats screen and overlay.
 
+## Screenshots
+
+| Home screen | Folders | Search | Hide and lock |
+|:-:|:-:|:-:|:-:|
+| <img src="docs/screenshots/home.jpg" width="200" alt="Home screen with a clock, app grid and search bar"> | <img src="docs/screenshots/folder.jpg" width="200" alt="An open folder on the home screen"> | <img src="docs/screenshots/search.jpg" width="200" alt="Search showing apps, the assistant and web suggestions"> | <img src="docs/screenshots/hide-and-lock.jpg" width="200" alt="App menu with Hide and Hide and lock"> |
+| **On-device assistant** | **Pick your model** | **Grid that fits the screen** | **Online features, each opt-in** |
+| <img src="docs/screenshots/assistant.jpg" width="200" alt="The assistant listing what it can do and answering a question"> | <img src="docs/screenshots/models.jpg" width="200" alt="Model list with sizes and licenses"> | <img src="docs/screenshots/grid.jpg" width="200" alt="Home screen grid settings"> | <img src="docs/screenshots/online-features.jpg" width="200" alt="Online features, each with its own switch and the hosts it contacts"> |
+
 Free on F-Droid and GitHub (everything included, no Google code). On Google Play, a one-time Pro unlock supports
 development. See [REQUIREMENTS.md](REQUIREMENTS.md) for the plan and decisions.
 
