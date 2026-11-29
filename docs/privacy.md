@@ -1,6 +1,6 @@
 # Korvy Privacy Policy
 
-_Last updated: November 23, 2026_
+_Last updated: November 28, 2026_
 
 Korvy Launcher ("Korvy") is an open-source Android home screen with an optional assistant that runs on your phone.
 This policy describes what happens to your information when you use it. Short version: **we don't collect
