@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -90,7 +91,7 @@ import app.korvy.launcher.data.SpeakMode
 private fun TopBar(title: String, onBack: () -> Unit, actions: @Composable () -> Unit = {}) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Back") }
-        Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+        Text(title, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         actions()
     }
 }
@@ -126,7 +127,10 @@ fun AssistantScreen(
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).statusBarsPadding().navigationBarsPadding().imePadding().testTag("assistant")) {
         TopBar(stringResource(R.string.assistant), onBack) {
             SpeakToggle(speak, onSpeak, onSpeakOn)
-            TextButton(onClick = onOpenModels) { Text(modelName ?: stringResource(R.string.no_model), maxLines = 1) }
+            // Long custom model names are shortened in the middle so the title keeps its room.
+            TextButton(onClick = onOpenModels, modifier = Modifier.widthIn(max = 180.dp)) {
+                Text(modelName ?: stringResource(R.string.no_model), maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+            }
             if (chat.isNotEmpty() && !busy) IconButton(onClick = onClear) { Icon(Icons.Outlined.DeleteSweep, stringResource(R.string.clear_conversation)) }
         }
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

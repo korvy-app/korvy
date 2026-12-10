@@ -1,0 +1,1 @@
+- Les noms longs de modèles d'IA n'écrasent plus les écrans Réglages et Assistant ; ils sont raccourcis au milieu.

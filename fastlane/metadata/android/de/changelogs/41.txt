@@ -1,0 +1,1 @@
+- Lange KI-Modellnamen quetschen die Einstellungen und den Assistenten nicht mehr zusammen; sie werden in der Mitte gekürzt.

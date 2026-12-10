@@ -1,0 +1,1 @@
+- Nomes longos de modelos de IA não espremem mais as telas de Configurações e do Assistente; eles são encurtados no meio.

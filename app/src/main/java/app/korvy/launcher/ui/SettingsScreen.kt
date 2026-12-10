@@ -1,5 +1,7 @@
 package app.korvy.launcher.ui
 
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
@@ -175,7 +177,8 @@ fun SettingsScreen(
                             Text(stringResource(R.string.model))
                             Text(stringResource(R.string.choose_and_download_the_on), style = MaterialTheme.typography.bodySmall)
                         }
-                        Text(ModelCatalog.chatById(s.modelId)?.name ?: "None")
+                        Text(ModelCatalog.chatById(s.modelId)?.name ?: stringResource(R.string.no_model), maxLines = 1,
+                            overflow = TextOverflow.MiddleEllipsis, modifier = Modifier.padding(start = 12.dp).widthIn(max = 150.dp))
                     }
                     Row(
                         Modifier.fillMaxWidth().clickable { vm.open(Screen.VOICE) }.padding(horizontal = 20.dp, vertical = 12.dp).testTag("open_voice"),
@@ -184,7 +187,8 @@ fun SettingsScreen(
                             Text(stringResource(R.string.voice))
                             Text(stringResource(R.string.spoken_replies_speech_engine_and), style = MaterialTheme.typography.bodySmall)
                         }
-                        Text(stringResource(s.speak.titleRes))
+                        Text(stringResource(s.speak.titleRes), maxLines = 2, overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(start = 12.dp).widthIn(max = 150.dp))
                     }
                     val ctx = androidx.compose.ui.platform.LocalContext.current
                     val isAssistant = remember { Device.isDefaultAssistant(ctx) }

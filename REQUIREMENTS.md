@@ -259,6 +259,11 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-10: **0.19.1 – long model names.** A tester's custom model (`[ARM-Friendly]-L3-8B-Stheno-v3.2-Q4_0-imat`)
+  squeezed the Settings model row and the Assistant title into a one-letter column. The name is now capped in width and
+  shortened in the middle (`TextOverflow.MiddleEllipsis`) in both places; the Settings Voice value is capped too, for long
+  translations. Verified on the Pixel 9 Pro with a fake custom model in the debug build (debug app removed afterwards).
+  F-Droid merge request opened the same day (see docs/KORVY_SETUP_PROGRESS.md).
 - 2026-11-28: **0.19.0 – per-model settings, grid size.** (1) Models → Advanced is per model (`core/ModelTuning`,
   tested; "id|temp|max|ctx" lines, defaults not stored); 0.18.0's global values move to the model chosen then.
   Verified: 1.0 on Gemma 4 E2B, Qwen 2.5 1.5B kept 0.2, back to Gemma still 1.0. (2) Home grid size (Settings →

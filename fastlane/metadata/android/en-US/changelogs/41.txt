@@ -1,0 +1,1 @@
+- Long AI model names no longer squeeze the Settings and Assistant screens; they're shortened in the middle.
