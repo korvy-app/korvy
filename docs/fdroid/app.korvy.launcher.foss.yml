@@ -15,7 +15,7 @@ Repo: https://github.com/korvy-app/korvy.git
 Builds:
   - versionName: 0.19.0-foss
     versionCode: 40
-    commit: v0.19.0
+    commit: b5c2cf673c52b9c72b99e46df48171faecda6f25
     subdir: app
     submodules: true
     gradle:
