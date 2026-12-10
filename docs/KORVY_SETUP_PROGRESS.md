@@ -91,4 +91,7 @@ reinstalled (settings and downloads don't carry over).
 - 2026-11-24: F-Droid ready to submit (docs/fdroid/README.md): foss flavour without sherpa-onnx, KleidiAI
   submodule, fastlane text in 5 languages, recipe checked with fdroidserver (scanner: 0 problems), tag v0.14.2.
   Owner: GitLab account + merge request to fdroiddata.
+- 2026-12-10: F-Droid merge request opened: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61623
+  (fork `haysoos/fdroiddata`, branch `korvy`, recipe at v0.19.0 with the full commit hash). CI didn't start on the
+  new account (GitLab identity check); asked the maintainers to trigger it, as their template says.
 - [ ] Release checklist
