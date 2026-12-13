@@ -23,8 +23,10 @@ Website: [korvy.app](https://korvy.app)
 | **On-device assistant** | **Pick your model** | **Grid that fits the screen** | **Online features, each opt-in** |
 | <img src="docs/screenshots/assistant.jpg" width="200" alt="The assistant listing what it can do and answering a question"> | <img src="docs/screenshots/models.jpg" width="200" alt="Model list with sizes and licenses"> | <img src="docs/screenshots/grid.jpg" width="200" alt="Home screen grid settings"> | <img src="docs/screenshots/online-features.jpg" width="200" alt="Online features, each with its own switch and the hosts it contacts"> |
 
-Free on F-Droid and GitHub (everything included, no Google code). On Google Play, a one-time Pro unlock supports
-development. See [REQUIREMENTS.md](REQUIREMENTS.md) for the plan and decisions.
+**[Get it on Google Play](https://play.google.com/store/apps/details?id=app.korvy.launcher)**: free, with a one-time Pro
+unlock (and a 7-day free trial) that supports development. The `foss` build (everything included, no Google code) can be
+built from this repo; an F-Droid release is planned for 2027. See [REQUIREMENTS.md](REQUIREMENTS.md) for the plan and
+decisions.
 
 Bugs and ideas: [Issues](https://github.com/korvy-app/korvy/issues), or support@korvy.app.
 

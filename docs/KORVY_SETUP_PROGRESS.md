@@ -94,4 +94,8 @@ reinstalled (settings and downloads don't carry over).
 - 2026-12-10: F-Droid merge request opened: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61623
   (fork `haysoos/fdroiddata`, branch `korvy`, recipe at v0.19.0 with the full commit hash). CI didn't start on the
   new account (GitLab identity check); asked the maintainers to trigger it, as their template says.
+- 2026-12-12: F-Droid closed the MR: new apps must have been maintained for more than 6 months. First commit was
+  2026-11-22, so **resubmit from 2027-05-22** (same recipe, bumped to the latest version; new GitLab token needed).
+- 2026-12-13: **Korvy is live in production on Google Play** (0.19.1, code 41).
+  https://play.google.com/store/apps/details?id=app.korvy.launcher. korvy.app and the README link to it.
 - [ ] Release checklist
