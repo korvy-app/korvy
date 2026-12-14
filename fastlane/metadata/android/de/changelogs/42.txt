@@ -1,0 +1,1 @@
+- Die Sprachtaste von Bluetooth-Headsets und Smart Glasses kann jetzt den Assistenten von Korvy öffnen. Drücken, Korvy wählen (und „Immer“), und er hört sofort zu.

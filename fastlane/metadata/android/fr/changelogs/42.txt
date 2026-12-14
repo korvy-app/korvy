@@ -1,0 +1,1 @@
+- Le bouton vocal des écouteurs Bluetooth et des lunettes connectées peut maintenant ouvrir l'assistant de Korvy. Appuyez, choisissez Korvy (et « Toujours ») et il se met à écouter.

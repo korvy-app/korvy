@@ -1,0 +1,1 @@
+- El botón de voz de auriculares Bluetooth y gafas inteligentes ya puede abrir el asistente de Korvy. Púlsalo, elige Korvy (y "Siempre") y empezará a escuchar.

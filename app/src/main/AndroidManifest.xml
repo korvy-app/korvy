@@ -80,7 +80,7 @@
                 <action android:name="android.intent.action.ASSIST" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-            <!-- Voice button on Bluetooth headsets / glasses (and wired headset long-press): Android sends VOICE_COMMAND. -->
+            <!-- Voice button on Bluetooth headsets / glasses (double tap or long press): Android sends VOICE_COMMAND. -->
             <intent-filter>
                 <action android:name="android.intent.action.VOICE_COMMAND" />
                 <category android:name="android.intent.category.DEFAULT" />

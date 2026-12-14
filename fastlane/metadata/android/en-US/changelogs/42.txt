@@ -1,0 +1,1 @@
+- The voice button on Bluetooth headsets and smart glasses can now open Korvy's assistant. Press it, choose Korvy (and "Always"), and it starts listening.
