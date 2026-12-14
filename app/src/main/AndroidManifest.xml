@@ -80,6 +80,11 @@
                 <action android:name="android.intent.action.ASSIST" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
+            <!-- Voice button on Bluetooth headsets / glasses (and wired headset long-press): Android sends VOICE_COMMAND. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VOICE_COMMAND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </activity>
 
         <!-- Full digital assistant (power button): reads the screen's text when summoned (Settings → Assistant). -->

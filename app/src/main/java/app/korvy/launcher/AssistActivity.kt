@@ -64,7 +64,7 @@ import app.korvy.launcher.ui.SpeakToggle
 
 /**
  * The assistant panel shown over any app when the user holds the power button (this app must be the phone's
- * "Digital assistant app"). It answers Android's ACTION_ASSIST and shares the conversation with the launcher.
+ * "Digital assistant app"). It answers Android's ACTION_ASSIST (and ACTION_VOICE_COMMAND from headset voice buttons) and shares the conversation with the launcher.
  */
 class AssistActivity : ComponentActivity() {
     private val mic = MicState()
@@ -165,7 +165,8 @@ class AssistActivity : ComponentActivity() {
         if (firstResume) {
             firstResume = false
             (application as LauncherApp).assistant.warmUp()
-            if ((application as LauncherApp).settingsState.value.listenOnAssist || intent.getBooleanExtra(EXTRA_LISTEN, false)) mic.requestStart()
+            if ((application as LauncherApp).settingsState.value.listenOnAssist || intent.getBooleanExtra(EXTRA_LISTEN, false) ||
+                intent.action == Intent.ACTION_VOICE_COMMAND) mic.requestStart() // a headset voice button means "listen now"
         }
     }
 
