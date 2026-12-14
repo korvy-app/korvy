@@ -263,9 +263,10 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
   (double tap / long press), which only Google and Home Assistant answered. The assistant panel now answers it and
   starts listening (again on a second press while open). Verified on an API 33 emulator (the 4a was not connected):
   Android's chooser lists Korvy next to Google; Korvy opens the panel listening; a second press listens again in the
-  same panel. Known limits: Korvy listens with the phone's microphone (using the headset's needs Bluetooth voice
+  same panel. Then verified on the owner's Pixel 9 Pro with real smart glasses (double-tap → chooser →
+  Korvy → listening; heard the owner; tapping again reused the panel; debug app removed afterwards). Known limits: Korvy listens with the phone's microphone (using the headset's needs Bluetooth voice
   recognition and the Nearby devices permission); with the phone locked the panel shows after unlocking (on purpose:
-  the conversation shouldn't show on the lock screen). First release straight to production.
+  the conversation shouldn't show on the lock screen). First release straight to production (also on the internal and closed tracks).
 - 2026-12-10: **0.19.1 – long model names.** A tester's custom model (`[ARM-Friendly]-L3-8B-Stheno-v3.2-Q4_0-imat`)
   squeezed the Settings model row and the Assistant title into a one-letter column. The name is now capped in width and
   shortened in the middle (`TextOverflow.MiddleEllipsis`) in both places; the Settings Voice value is capped too, for long
