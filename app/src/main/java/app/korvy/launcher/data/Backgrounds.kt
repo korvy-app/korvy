@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
+import app.korvy.launcher.core.SampleSize
 import android.graphics.Rect
 import android.graphics.RectF
 import android.net.Uri
@@ -104,15 +105,23 @@ class Backgrounds(private val context: Context) {
         }
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         context.contentResolver.openInputStream(uri).use { BitmapFactory.decodeStream(it, null, bounds) }
-        var sample = 1
-        while (max(bounds.outWidth, bounds.outHeight) / (sample * 2) >= longSide) sample *= 2
+        val sample = SampleSize.forLongSide(bounds.outWidth, bounds.outHeight, longSide)
         return context.contentResolver.openInputStream(uri).use {
             BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })!!
         }
     }
 
     companion object {
-        /** Decodes a saved (already screen-sized) background. Call off the main thread. */
-        fun load(f: File): Bitmap? = runCatching { BitmapFactory.decodeFile(f.path) }.getOrNull()
+        /**
+         * Decodes a saved background. They're saved at screen size, but a file could be bigger (e.g. saved on a larger
+         * screen), so it's never decoded beyond this screen's long side. Call off the main thread.
+         */
+        fun load(f: File): Bitmap? = runCatching {
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(f.path, bounds)
+            val dm = android.content.res.Resources.getSystem().displayMetrics
+            val sample = SampleSize.forLongSide(bounds.outWidth, bounds.outHeight, max(dm.widthPixels, dm.heightPixels))
+            BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = sample })
+        }.getOrNull()
     }
 }

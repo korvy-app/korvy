@@ -1,0 +1,1 @@
+- Braucht weniger Speicher für Kontaktfotos und Hintergrundbilder, auch für sehr große.

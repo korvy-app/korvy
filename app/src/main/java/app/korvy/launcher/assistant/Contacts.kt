@@ -81,7 +81,18 @@ class Contacts(private val context: Context) {
     }.getOrNull()
 }
 
-/** A contact's thumbnail, or null. Reads only that one picture, on the calling (background) thread. */
-fun Context.contactPhoto(uri: String?): android.graphics.Bitmap? = uri?.let {
-    runCatching { contentResolver.openInputStream(Uri.parse(it))?.use { s -> android.graphics.BitmapFactory.decodeStream(s) } }.getOrNull()
+/**
+ * A contact's thumbnail, or null. Reads only that one picture, on the calling (background) thread, shrunk to at most
+ * [maxSide] pixels on its long side (a contact can have a full-size camera photo).
+ */
+fun Context.contactPhoto(uri: String?, maxSide: Int = 256): android.graphics.Bitmap? = uri?.let {
+    runCatching {
+        val u = Uri.parse(it)
+        val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        contentResolver.openInputStream(u)?.use { s -> android.graphics.BitmapFactory.decodeStream(s, null, bounds) }
+        val opts = android.graphics.BitmapFactory.Options().apply {
+            inSampleSize = app.korvy.launcher.core.SampleSize.forLongSide(bounds.outWidth, bounds.outHeight, maxSide)
+        }
+        contentResolver.openInputStream(u)?.use { s -> android.graphics.BitmapFactory.decodeStream(s, null, opts) }
+    }.getOrNull()
 }

@@ -259,6 +259,12 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-15: **0.19.4 – smaller bitmaps** (Play's pre-launch report: "BitmapFactory without downsampling"). Coil
+  considered and not used (adds size and startup work for three one-off decodes). `core/SampleSize` (tested) picks
+  inSampleSize; contact photos are decoded at most 256 px, saved backgrounds at most the screen's long side, and the
+  Android 8 background path uses the same helper. Verified on the 4a: a 6000 × 4000 picture added as a background,
+  cropped, saved and loaded after a restart (no crash); test picture and background removed afterwards. Contact photos
+  not exercised on the 4a (no contacts permission there, and its contacts are real).
 - 2026-12-15: **FOSS releases on GitHub (Obtainium).** New FOSS signing key (`korvy-foss`, RSA 4096, CN=Korvy, O=Korvy, cert
   SHA-256 ED:F9:CD:7E:…:F0:74), kept next to the upload key outside the repo; `-PfossRelease` + `scripts/build-foss-release.sh`.
   0.19.3-foss: 12 MB, no Google code (checked), launch-checked on the 4a (474 ms). IzzyOnDroid skipped: its policy rejects

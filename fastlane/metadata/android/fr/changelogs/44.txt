@@ -1,0 +1,1 @@
+- Utilise moins de mémoire pour les photos des contacts et les images de fond, même très grandes.
