@@ -4,11 +4,11 @@ Upload: `./scripts/play-upload.sh listing --text docs/play/listing.pt-BR.md --la
 
 **App name (30):** Korvy: Launcher privado
 
-**Short description (80):** Uma tela inicial rápida e privada, com um assistente que roda no seu celular.
+**Short description (80):** Launcher privado para Android, com um assistente de IA que roda no seu celular.
 
 **Full description (4000):**
 
-Korvy é uma tela inicial limpa e rápida que mantém no seu celular o que você faz no seu celular.
+Korvy é um launcher privado e rápido para Android: uma tela inicial limpa que mantém no seu celular o que você faz no seu celular.
 
 PRIVADO DESDE A CONCEPÇÃO
 • Sem contas, sem anúncios, sem análises, sem rastreamento e sem servidores da Korvy.
