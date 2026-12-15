@@ -112,9 +112,9 @@ reinstalled (settings and downloads don't carry over).
 - [x] Product Hunt launch booked for 2026-12-23 00:01 PT (launch 1362031), demo video https://youtu.be/9x_AAkHYPJc
 - [x] Blog on korvy.app (Gemma on a Pixel 4a; no server); GitHub topics; ASO ("launcher" in title/short text)
 - [x] In-app rating note (0.19.3); FOSS APKs on GitHub Releases from 0.19.3
-- [x] Google Ads App campaign (2026-12-15): all countries, English, $7.50/day; pause rules in the account
+- [x] Google Ads App campaign (2026-12-15): all countries, English, $7.50/day (automatic pause rules suggested; check they exist)
 - [ ] Reddit post (r/androidapps) around 2026-12-27–30; Show HN ~2nd week of January 2027
 - [ ] Review ad results by country after 1–2 weeks; translate store listings for top new languages after 2–3 weeks
-- [ ] Referral idea (share Korvy, earn Pro): design pending, see REQUIREMENTS.md status log
+- [ ] Referral idea (share Korvy, earn Pro): owner idea 2026-12-15, design pending
 - [ ] F-Droid resubmission and offa/android-foss PR from 2027-05-22 (IzzyOnDroid ruled out: no AI-written code)
 - [x] First real Pro purchase (a friend, Play production; payout received)
