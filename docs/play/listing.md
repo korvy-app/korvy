@@ -2,11 +2,11 @@
 
 **App name (30):** Korvy: Private Launcher
 
-**Short description (80):** A fast, private home screen with an assistant that runs on your phone.
+**Short description (80):** Private Android launcher with an AI assistant that runs on your phone.
 
 **Full description (4000):**
 
-Korvy is a clean, fast home screen that keeps what you do on your phone, on your phone.
+Korvy is a private, fast Android launcher: a clean home screen that keeps what you do on your phone, on your phone.
 
 PRIVATE BY DESIGN
 • No accounts, no ads, no analytics, no tracking, and no Korvy server.
