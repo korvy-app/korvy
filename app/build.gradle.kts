@@ -100,6 +100,15 @@ android {
             keyAlias = props.getProperty("RELEASE_KEY_ALIAS")
             keyPassword = props.getProperty("RELEASE_KEY_PASSWORD")
         }
+        // FOSS release key for GitHub Releases / Obtainium (./scripts/build-foss-release.sh passes -PfossRelease).
+        // It must never change: installs only update from APKs signed with the same key.
+        val fossFile = props.getProperty("FOSS_STORE_FILE")
+        if (fossFile != null && project.hasProperty("fossRelease")) create("fossRelease") {
+            this.storeFile = file(fossFile)
+            storePassword = props.getProperty("FOSS_STORE_PASSWORD")
+            keyAlias = props.getProperty("FOSS_KEY_ALIAS")
+            keyPassword = props.getProperty("FOSS_KEY_PASSWORD")
+        }
     }
 
     buildTypes {
@@ -110,7 +119,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.findByName("fossRelease") ?: signingConfigs.getByName("debug")
         }
     }
     compileOptions {

@@ -259,6 +259,10 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-15: **FOSS releases on GitHub (Obtainium).** New FOSS signing key (`korvy-foss`, RSA 4096, CN=Korvy, O=Korvy, cert
+  SHA-256 ED:F9:CD:7E:…:F0:74), kept next to the upload key outside the repo; `-PfossRelease` + `scripts/build-foss-release.sh`.
+  0.19.3-foss: 12 MB, no Google code (checked), launch-checked on the 4a (474 ms). IzzyOnDroid skipped: its policy rejects
+  apps with AI-written code. offa/android-foss needs 6 months of development: submit from 2027-05-22 with F-Droid.
 - 2026-12-15: **0.19.3 released** (code 43) to internal, closed (alpha) and production with notes in all 8 listing
   languages; release APK launch-checked on the 4a (394 ms, no crash). Same day: English short description and first line
   now say "launcher" (a cold ASO email pointed out Korvy isn't on page 1 for "private launcher"; ranking is mostly

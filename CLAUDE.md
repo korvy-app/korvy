@@ -31,6 +31,7 @@ export JAVA_HOME=$(/usr/libexec/java_home -v 20)
 ./gradlew installPlayDebug           # debug build on a connected phone
 ./scripts/publish-test.sh            # optimised APK to the owner's file share (configured in local.properties)
 ./scripts/build-upload.sh            # Play upload bundle, signed with the upload key (RELEASE_* in local.properties)
+./scripts/build-foss-release.sh      # FOSS APK for GitHub Releases / Obtainium, signed with the FOSS key (FOSS_* in local.properties; never change it)
 ./scripts/play-upload.sh upload app/build/outputs/bundle/playRelease/app-play-release.aab --track internal --notes FILE --draft
 ```
 - Same toolchain as the owner's other app (Piano Notes): Kotlin, Compose, Material 3, minSdk 26, target 37,
