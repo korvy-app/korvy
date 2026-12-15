@@ -44,6 +44,10 @@
     <string name="free_software_under_the_gnu">Software livre sob a GNU GPL versão 3 ou posterior. Feito com llama.cpp, whisper.cpp e sherpa-onnx (MIT/Apache 2.0). “Korvy” é uma marca do projeto; forks são bem-vindos com outro nome.</string>
     <string name="source_code_on_github">Código-fonte no GitHub</string>
     <string name="rate_korvy">Avalie o Korvy no Google Play</string>
+    <string name="rate_note_title">Um recado de quem faz o Korvy</string>
+    <string name="rate_note_body">O Korvy não é feito por uma empresa de tecnologia. É feito por uma só pessoa: eu, no meu tempo livre. Não há anúncios nem rastreamento, então as avaliações são a forma como quem se importa com privacidade encontra o Korvy.\n\nSe o Korvy tem sido útil para você, uma avaliação no Google Play ajudaria muito.</string>
+    <string name="rate_note_rate">Avaliar no Google Play</string>
+    <string name="rate_note_later">Agora não</string>
     <string name="report_a_problem">Informar um problema</string>
     <string name="developer_options">Opções do desenvolvedor</string>
     <string name="features_still_being_built_they">Recursos ainda em desenvolvimento. Podem não funcionar, mudar ou sumir. Ativá-los só afeta este celular.</string>

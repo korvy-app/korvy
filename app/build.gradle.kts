@@ -156,8 +156,6 @@ dependencies {
 
     // Pro unlock: Play Billing exists only in the Play build. The F-Droid build has no Google code at all.
     "playImplementation"(libs.billing)
-    // Rating card (asked once, after a week as the home app): Play build only.
-    "playImplementation"(libs.play.review)
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
 

@@ -102,6 +102,8 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Unlocked for this visit to Settings → Hidden apps; locks again when the user leaves. */
     val lockedListOpen = MutableStateFlow(false)
+    /** The one-time "note from Korvy's maker" asking for a rating (Play build only, see platform/Review). */
+    val rateNote = MutableStateFlow(false)
 
     init {
         repo.onChanged = { viewModelScope.launch { repo.refresh(); refreshSuggestions() } }

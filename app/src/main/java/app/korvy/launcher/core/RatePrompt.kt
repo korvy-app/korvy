@@ -1,9 +1,9 @@
 package app.korvy.launcher.core
 
 /**
- * When to ask for a store rating: once, ever, after [MIN_DAYS] days of real use (Korvy is the home app),
- * at a pause the user chose (leaving Settings or the assistant), never at startup or while they're busy.
- * Google Play may still decide not to show its card; it's never asked for again either way.
+ * When to show the note asking for a store rating: once, ever, after [MIN_DAYS] days of real use (Korvy is the
+ * home app), at a pause the user chose (leaving Settings or the assistant), never at startup or while they're busy.
+ * Whatever they choose, it's never shown again.
  */
 object RatePrompt {
     const val MIN_DAYS = 7

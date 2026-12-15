@@ -41,17 +41,19 @@ class MainActivity : FragmentActivity() {
             stats = StatsSampler(this),
         )
         Orientation.follow(this)
-        setContent { Root(vm, host) }
+        setContent { Root(vm, host); app.korvy.launcher.ui.RateNote(vm) }
         // Free widget ids left behind (e.g. a widget whose app was uninstalled); after the first frame.
         window.decorView.post { runCatching { (application as LauncherApp).widgets.cleanUp() } }
         if (intent?.action == ACTION_OPEN_ASSISTANT) vm.openAssistant()
         if (intent?.action == ACTION_OPEN_MODELS) vm.open(Screen.MODELS)
-        // The one-time rating card (Play build only): at a pause the user chose, back home from Settings or the assistant.
+        // The one-time note asking for a rating (Play build only): at a pause the user chose, back home from Settings
+        // or the assistant.
         lifecycleScope.launch {
             var prev = vm.screen.value
             vm.screen.collect { s ->
                 if (s == Screen.HOME && (prev == Screen.SETTINGS || prev == Screen.ASSISTANT)) window.decorView.postDelayed({
-                    if (onScreen && vm.screen.value == Screen.HOME) Review.maybeAsk(this@MainActivity, Device.isDefaultHome(this@MainActivity))
+                    if (onScreen && vm.screen.value == Screen.HOME && Review.takeAsk(this@MainActivity, Device.isDefaultHome(this@MainActivity)))
+                        vm.rateNote.value = true
                 }, 800)
                 prev = s
             }

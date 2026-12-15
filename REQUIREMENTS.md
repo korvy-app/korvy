@@ -259,14 +259,17 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
-- 2026-12-14: **Rating card (unreleased).** Play build only (`com.google.android.play:review` 2.0.2, `playImplementation`;
-  the foss `Review` is a no-op with no Google code): Google Play's in-app rating card, asked **once ever**, after 7 days
-  as the default home app, 0.8 s after the user goes home from Settings or the assistant (`core/RatePrompt`, tested;
-  "asked" is saved before the request, so Play's own quota or "Not now" never leads to a second ask). About → "Rate Korvy
-  on Google Play" (Play build only). Owner's call: ratings work, so ask once, politely. Verified on the 4a (installed with
-  installer = Play): the card showed after leaving Settings; after "Not now", Settings and the assistant no longer
-  trigger it. Privacy policy updated (site goes with the release). Same day: Play screenshots replaced with captioned
-  ones in 5 languages (`fastlane/metadata/android/*/images/phoneScreenshots`, uploaded to all 8 listings).
+- 2026-12-14/15: **Rating note (unreleased).** Play build only: once ever, after 7 days as the default home app,
+  0.8 s after the user goes home from Settings or the assistant (`core/RatePrompt`, tested), Korvy shows its own
+  "A note from Korvy's maker" (`ui/RateNote`, 5 languages, owner's wording: one person, spare time, no ads or
+  tracking, ratings help people who care about privacy find it). "Rate on Google Play" opens the Play page;
+  "Not now" closes it; either way it's marked shown first and never returns. First built with Google's in-app review
+  card (`com.google.android.play:review`), replaced the next day: its text can't be changed, and Google advises
+  against triggering it from a button. No Google library is used now. Google's rules respected: no "do you like it?"
+  first, no hint about stars. About → "Rate Korvy on Google Play" (Play build only). Verified on the 4a (installed with
+  installer = Play): note after leaving Settings, button opens the Play page, never shown again. Privacy policy
+  updated (site goes with the release). Same day: Play screenshots replaced with captioned ones in 5 languages
+  (`fastlane/metadata/android/*/images/phoneScreenshots`, uploaded to all 8 listings) and the demo video added.
 - 2026-12-13: **0.19.2 – headset voice button.** Bluetooth headsets and smart glasses send `ACTION_VOICE_COMMAND`
   (double tap / long press), which only Google and Home Assistant answered. The assistant panel now answers it and
   starts listening (again on a second press while open). Verified on an API 33 emulator (the 4a was not connected):

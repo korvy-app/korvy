@@ -51,9 +51,9 @@ messaging or maps app); Korvy always asks before texting, calling or booking.
 On Google Play, the optional Pro unlock is sold through Google Play. Google handles the payment; Korvy only learns
 whether Pro is unlocked. We never see your payment details. See Google's privacy policy.
 
-Once, after you've used Korvy as your home screen for a week, the Google Play version may show Google Play's own
-rating card when you leave Settings or the assistant. Your rating (or "Not now") goes to Google Play; Korvy never
-sees it and never asks again. The F-Droid / GitHub build has no rating card.
+Once, after you've used Korvy as your home screen for a week, the Google Play version shows a short note asking for a
+rating. Its button opens Korvy's page in the Play Store; Korvy never learns whether or how you rated, and never asks
+again. The F-Droid / GitHub build has no such note.
 
 ## Children
 Korvy is not directed at children under 13.
