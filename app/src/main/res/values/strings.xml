@@ -49,6 +49,7 @@
     <string name="free_software_under_the_gnu">Free software under the GNU GPL version 3 or later. Built with llama.cpp, whisper.cpp and sherpa-onnx (MIT/Apache 2.0). “Korvy” is a trademark of the project; forks are welcome under another name.</string>
     <string name="korvy_app" translatable="false">korvy.app</string>
     <string name="source_code_on_github">Source code on GitHub</string>
+    <string name="rate_korvy">Rate Korvy on Google Play</string>
     <string name="report_a_problem">Report a problem</string>
     <string name="developer_options">Developer options</string>
     <string name="features_still_being_built_they">Features still being built. They may not work, and can change or disappear. Turning one on only affects this phone.</string>

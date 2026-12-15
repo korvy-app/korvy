@@ -19,6 +19,9 @@ import app.korvy.launcher.ui.Root
 import app.korvy.launcher.data.Widgets
 import app.korvy.launcher.platform.Orientation
 import app.korvy.launcher.ui.Screen
+import app.korvy.launcher.platform.Review
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 
 /** The home screen. FragmentActivity (not ComponentActivity) because the lock prompt needs it. */
 class MainActivity : FragmentActivity() {
@@ -43,6 +46,16 @@ class MainActivity : FragmentActivity() {
         window.decorView.post { runCatching { (application as LauncherApp).widgets.cleanUp() } }
         if (intent?.action == ACTION_OPEN_ASSISTANT) vm.openAssistant()
         if (intent?.action == ACTION_OPEN_MODELS) vm.open(Screen.MODELS)
+        // The one-time rating card (Play build only): at a pause the user chose, back home from Settings or the assistant.
+        lifecycleScope.launch {
+            var prev = vm.screen.value
+            vm.screen.collect { s ->
+                if (s == Screen.HOME && (prev == Screen.SETTINGS || prev == Screen.ASSISTANT)) window.decorView.postDelayed({
+                    if (onScreen && vm.screen.value == Screen.HOME) Review.maybeAsk(this@MainActivity, Device.isDefaultHome(this@MainActivity))
+                }, 800)
+                prev = s
+            }
+        }
         // Privacy: keep autofill services (e.g. Google's) out of everything typed here: searches, questions.
         if (android.os.Build.VERSION.SDK_INT >= 26) {
             window.decorView.importantForAutofill = android.view.View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS

@@ -1,6 +1,7 @@
 # Same toolchain as Piano Notes. No Google Play services, Firebase or analytics libraries, ever (see REQUIREMENTS.md).
 [versions]
 billing = "8.3.0"
+playReview = "2.0.2"
 agp = "9.5.0"
 kotlin = "2.4.21"
 coreKtx = "1.19.1"
@@ -21,6 +22,7 @@ testRunner = "1.7.0"
 
 [libraries]
 billing = { group = "com.android.billingclient", name = "billing", version.ref = "billing" }
+play-review = { group = "com.google.android.play", name = "review", version.ref = "playReview" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
 androidx-fragment-ktx = { group = "androidx.fragment", name = "fragment-ktx", version.ref = "fragment" }

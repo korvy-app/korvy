@@ -187,6 +187,11 @@ fun AboutScreen(vm: LauncherViewModel, onBack: () -> Unit) {
                 Text(stringResource(R.string.open_source), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 16.dp))
                 Text(stringResource(R.string.free_software_under_the_gnu), style = MaterialTheme.typography.bodyMedium)
                 androidx.compose.material3.TextButton(onClick = { open("https://korvy.app") }) { Text(stringResource(R.string.korvy_app)) }
+                app.korvy.launcher.platform.Review.webLink?.let { web ->
+                    androidx.compose.material3.TextButton(onClick = {
+                        if (open(app.korvy.launcher.platform.Review.storeLink ?: web).isFailure) open(web)
+                    }, modifier = Modifier.testTag("rate_korvy")) { Text(stringResource(R.string.rate_korvy)) }
+                }
                 androidx.compose.material3.TextButton(onClick = { open("https://github.com/korvy-app/korvy") }) { Text(stringResource(R.string.source_code_on_github)) }
                 androidx.compose.material3.TextButton(onClick = { open("https://github.com/korvy-app/korvy/issues") }) { Text(stringResource(R.string.report_a_problem)) }
             }

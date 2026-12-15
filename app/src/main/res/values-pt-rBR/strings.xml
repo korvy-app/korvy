@@ -43,6 +43,7 @@
     <string name="open_source">Código aberto</string>
     <string name="free_software_under_the_gnu">Software livre sob a GNU GPL versão 3 ou posterior. Feito com llama.cpp, whisper.cpp e sherpa-onnx (MIT/Apache 2.0). “Korvy” é uma marca do projeto; forks são bem-vindos com outro nome.</string>
     <string name="source_code_on_github">Código-fonte no GitHub</string>
+    <string name="rate_korvy">Avalie o Korvy no Google Play</string>
     <string name="report_a_problem">Informar um problema</string>
     <string name="developer_options">Opções do desenvolvedor</string>
     <string name="features_still_being_built_they">Recursos ainda em desenvolvimento. Podem não funcionar, mudar ou sumir. Ativá-los só afeta este celular.</string>
