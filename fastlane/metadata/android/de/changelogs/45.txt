@@ -1,0 +1,1 @@
+- Neuer Button „Korvy teilen“ in Einstellungen und Info: Schick Korvy mit einer App deiner Wahl an Freunde. Korvy selbst sendet nichts.

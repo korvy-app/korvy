@@ -1,0 +1,1 @@
+- New "Share Korvy" button in Settings and About: send Korvy to a friend with any app you like. Korvy sends nothing itself.

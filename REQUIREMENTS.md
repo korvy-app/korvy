@@ -259,6 +259,7 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-15: **0.19.5 released** (code 45): Share Korvy. Unit tests pass; release build launches on the 4a (444 ms, no crash).
 - 2026-12-15: **Share Korvy** (owner: start of a referral idea; the reward/thank-you step is not built). Button in
   Settings → About row and on the About screen; Android share sheet with a short localized note + `core/ShareLink`
   (tested): Play build → Play page with `referrer=utm_source=korvy&utm_medium=share` (same for everyone, lets Play

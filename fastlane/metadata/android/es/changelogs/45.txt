@@ -1,0 +1,1 @@
+- Nuevo botón "Compartir Korvy" en Ajustes y Acerca de: envía Korvy a un amigo con la app que prefieras. Korvy no envía nada por su cuenta.
