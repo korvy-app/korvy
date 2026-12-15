@@ -44,6 +44,8 @@
     <string name="free_software_under_the_gnu">Freie Software unter der GNU GPL Version 3 oder neuer. Entwickelt mit llama.cpp, whisper.cpp und sherpa-onnx (MIT/Apache 2.0). „Korvy“ ist eine Marke des Projekts; Forks sind unter einem anderen Namen willkommen.</string>
     <string name="source_code_on_github">Quellcode auf GitHub</string>
     <string name="rate_korvy">Bewerte Korvy bei Google Play</string>
+    <string name="share_korvy">Korvy teilen</string>
+    <string name="share_korvy_message">Ich nutze Korvy als Startbildschirm: ein privater Android-Launcher mit einem KI-Assistenten, der auf dem Handy läuft. Ohne Werbung, ohne Tracking. %1$s</string>
     <string name="rate_note_title">Ein paar Worte von der Person hinter Korvy</string>
     <string name="rate_note_body">Korvy stammt nicht von einem Tech-Konzern. Es wird von einer einzigen Person gemacht: mir, in meiner Freizeit. Es gibt keine Werbung und kein Tracking, deshalb finden Menschen, denen Privatsphäre wichtig ist, Korvy über Bewertungen.\n\nWenn Korvy dir nützlich ist, würde eine Bewertung bei Google Play sehr helfen.</string>
     <string name="rate_note_rate">Bei Google Play bewerten</string>

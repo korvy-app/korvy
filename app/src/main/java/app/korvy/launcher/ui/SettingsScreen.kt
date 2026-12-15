@@ -295,6 +295,8 @@ fun SettingsScreen(
                 Section(stringResource(R.string.about))
                 Row(Modifier.padding(horizontal = 20.dp)) {
                     TextButton(onClick = { vm.open(Screen.ABOUT) }, modifier = Modifier.testTag("open_about")) { Text(stringResource(R.string.about_korvy)) }
+                    val ctx = LocalContext.current
+                    TextButton(onClick = { shareKorvy(ctx) }, modifier = Modifier.testTag("share_korvy")) { Text(stringResource(R.string.share_korvy)) }
                     // Only after tapping the version in About 7 times.
                     if (s.developer) TextButton(onClick = { vm.open(Screen.DEVELOPER) }, modifier = Modifier.testTag("open_developer")) { Text(stringResource(R.string.developer_options)) }
                 }

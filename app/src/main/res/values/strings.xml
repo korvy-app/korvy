@@ -50,6 +50,8 @@
     <string name="korvy_app" translatable="false">korvy.app</string>
     <string name="source_code_on_github">Source code on GitHub</string>
     <string name="rate_korvy">Rate Korvy on Google Play</string>
+    <string name="share_korvy">Share Korvy</string>
+    <string name="share_korvy_message">I use Korvy as my home screen: a private Android launcher with an AI assistant that runs on the phone. No ads, no tracking. %1$s</string>
     <string name="rate_note_title">A note from Korvy\'s maker</string>
     <string name="rate_note_body">Korvy isn\'t made by a tech company. It\'s made by one person, in my spare time. There are no ads and no tracking, so ratings are how people who care about privacy find it.\n\nIf Korvy has been useful to you, a rating on Google Play would really help.</string>
     <string name="rate_note_rate">Rate on Google Play</string>

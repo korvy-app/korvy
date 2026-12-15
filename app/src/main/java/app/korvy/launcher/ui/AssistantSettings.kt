@@ -157,6 +157,17 @@ fun NotebookScreen(vm: LauncherViewModel, onBack: () -> Unit) {
     }
 }
 
+/** Opens Android's share sheet with a short note and [app.korvy.launcher.core.ShareLink]. Korvy sends nothing itself. */
+fun shareKorvy(context: android.content.Context) {
+    val text = context.getString(R.string.share_korvy_message, app.korvy.launcher.core.ShareLink.forFlavor(BuildConfig.FLAVOR))
+    val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
+        .putExtra(android.content.Intent.EXTRA_TEXT, text)
+    runCatching {
+        context.startActivity(android.content.Intent.createChooser(send, context.getString(R.string.share_korvy))
+            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+}
+
 /** Settings → About Korvy: name, version, license, links and the privacy promise in plain words. */
 @Composable
 fun AboutScreen(vm: LauncherViewModel, onBack: () -> Unit) {
@@ -187,6 +198,7 @@ fun AboutScreen(vm: LauncherViewModel, onBack: () -> Unit) {
                 Text(stringResource(R.string.open_source), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 16.dp))
                 Text(stringResource(R.string.free_software_under_the_gnu), style = MaterialTheme.typography.bodyMedium)
                 androidx.compose.material3.TextButton(onClick = { open("https://korvy.app") }) { Text(stringResource(R.string.korvy_app)) }
+                androidx.compose.material3.TextButton(onClick = { shareKorvy(context) }, modifier = Modifier.testTag("share_korvy_about")) { Text(stringResource(R.string.share_korvy)) }
                 app.korvy.launcher.platform.Review.webLink?.let { web ->
                     androidx.compose.material3.TextButton(onClick = {
                         if (open(app.korvy.launcher.platform.Review.storeLink ?: web).isFailure) open(web)

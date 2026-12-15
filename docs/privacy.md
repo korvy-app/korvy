@@ -55,6 +55,8 @@ Once, after you've used Korvy as your home screen for a week, the Google Play ve
 rating. Its button opens Korvy's page in the Play Store; Korvy never learns whether or how you rated, and never asks
 again. The F-Droid / GitHub build has no such note.
 
+"Share Korvy" (in Settings and About) opens Android's share sheet with a short message and a link; you choose the app and the people, and Korvy sends nothing itself. In the Google Play version the link is Korvy's Play Store page, tagged only as coming from a share, so the Play Store can count installs from shares. The tag is the same for everyone and says nothing about you. The F-Droid / GitHub build shares korvy.app.
+
 ## Children
 Korvy is not directed at children under 13.
 
