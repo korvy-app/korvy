@@ -1,0 +1,3 @@
+- Neuer Button „Korvy teilen“ in Einstellungen und Info: Schick Korvy mit einer App deiner Wahl an Freunde. Korvy selbst sendet nichts.
+- Die Sprachtaste von Bluetooth-Headsets und Smart Glasses kann jetzt den Assistenten von Korvy öffnen. Drücken, Korvy wählen (und „Immer“), und er hört sofort zu.
+- Braucht weniger Speicher für Kontaktfotos und Hintergrundbilder, auch für sehr große.

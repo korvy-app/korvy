@@ -174,6 +174,7 @@ fun AboutScreen(vm: LauncherViewModel, onBack: () -> Unit) {
     val context = LocalContext.current
     val s by vm.settings.collectAsStateWithLifecycle()
     var taps by remember { mutableStateOf(0) }
+    val hasDeveloper = remember { developerFeatures(context).isNotEmpty() }
     fun open(url: String) = runCatching {
         context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
     }
@@ -186,7 +187,7 @@ fun AboutScreen(vm: LauncherViewModel, onBack: () -> Unit) {
                 Text(stringResource(R.string.version, BuildConfig.VERSION_NAME) +
                     if (BuildConfig.FLAVOR == "foss") " · F-Droid build" else "", style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.testTag("about_version").clickable {
-                        if (!s.developer && ++taps >= 7) {
+                        if (hasDeveloper && !s.developer && ++taps >= 7) {
                             vm.setDeveloper(true)
                             android.widget.Toast.makeText(context, context.getString(R.string.developer_on), android.widget.Toast.LENGTH_SHORT).show()
                         }
@@ -207,13 +208,20 @@ fun AboutScreen(vm: LauncherViewModel, onBack: () -> Unit) {
                 androidx.compose.material3.TextButton(onClick = { open("https://github.com/korvy-app/korvy") }) { Text(stringResource(R.string.source_code_on_github)) }
                 androidx.compose.material3.TextButton(onClick = { open("https://github.com/korvy-app/korvy/issues") }) { Text(stringResource(R.string.report_a_problem)) }
             }
-            if (s.developer) item {
+            if (s.developer && hasDeveloper) item {
                 androidx.compose.material3.TextButton(onClick = { vm.open(Screen.DEVELOPER) }, modifier = Modifier.testTag("open_developer")) { Text(stringResource(R.string.developer_options)) }
             }
         }
     }
 }
 
+
+/**
+ * The flags this build can switch. Features whose code isn't in it (the wake word in the Play build) aren't offered.
+ * Developer options only open when there is something to show.
+ */
+fun developerFeatures(context: android.content.Context): List<Feature> =
+    Feature.entries.filter { it.offered() && (it != Feature.WAKE_WORD || app.korvy.launcher.assistant.WakeWordService.available(context)) }
 
 /** Developer options (hidden until the version in About is tapped 7 times): experimental features behind flags. */
 @Composable
@@ -226,8 +234,7 @@ fun DeveloperScreen(vm: LauncherViewModel, onBack: () -> Unit) {
             item {
                 Text(stringResource(R.string.features_still_being_built_they), style = MaterialTheme.typography.bodySmall)
             }
-            // Features whose code isn't in this build (e.g. the wake word in the Play build) aren't offered.
-            items(Feature.entries.filter { it != Feature.WAKE_WORD || app.korvy.launcher.assistant.WakeWordService.available(context) }) { f ->
+            items(developerFeatures(context)) { f ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 10.dp).testTag("flag_${f.id}"), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(f.title)

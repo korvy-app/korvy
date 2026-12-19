@@ -1,0 +1,3 @@
+- New "Share Korvy" button in Settings and About: send Korvy to a friend with any app you like. Korvy sends nothing itself.
+- The voice button on Bluetooth headsets and smart glasses can now open Korvy's assistant. Press it, choose Korvy (and "Always"), and it starts listening.
+- Uses less memory for contact photos and background pictures, even very large ones.

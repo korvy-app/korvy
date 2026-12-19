@@ -32,7 +32,7 @@ interface ProStore {
  */
 class ProAccess(
     private val store: ProStore, context: android.content.Context, scope: kotlinx.coroutines.CoroutineScope,
-    /** Developer options → "Test Pro locks": behave as if nothing was bought. */
+    /** Developer options → "Test Pro locks" (debug builds only): behave as if nothing was bought. */
     private val testLocked: StateFlow<Boolean> = kotlinx.coroutines.flow.MutableStateFlow(false),
 ) : ProStore by store {
     private val prefs = context.getSharedPreferences("pro_trial", android.content.Context.MODE_PRIVATE)

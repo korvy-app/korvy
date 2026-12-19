@@ -298,7 +298,7 @@ fun SettingsScreen(
                     val ctx = LocalContext.current
                     TextButton(onClick = { shareKorvy(ctx) }, modifier = Modifier.testTag("share_korvy")) { Text(stringResource(R.string.share_korvy)) }
                     // Only after tapping the version in About 7 times.
-                    if (s.developer) TextButton(onClick = { vm.open(Screen.DEVELOPER) }, modifier = Modifier.testTag("open_developer")) { Text(stringResource(R.string.developer_options)) }
+                    if (s.developer && developerFeatures(LocalContext.current).isNotEmpty()) TextButton(onClick = { vm.open(Screen.DEVELOPER) }, modifier = Modifier.testTag("open_developer")) { Text(stringResource(R.string.developer_options)) }
                 }
                 Note(if (s.online) stringResource(R.string.about_note_online, BuildConfig.VERSION_NAME) else stringResource(R.string.about_note_offline, BuildConfig.VERSION_NAME))
                 Device.specs(LocalContext.current).let { Note(stringResource(R.string.phone_class, tier.name.lowercase(), it.totalRamMb / 1024.0, it.cores, it.sdk)) }

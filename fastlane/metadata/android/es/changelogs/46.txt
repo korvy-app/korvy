@@ -1,0 +1,3 @@
+- Nuevo botón "Compartir Korvy" en Ajustes y Acerca de: envía Korvy a un amigo con la app que prefieras. Korvy no envía nada por su cuenta.
+- El botón de voz de auriculares Bluetooth y gafas inteligentes ya puede abrir el asistente de Korvy. Púlsalo, elige Korvy (y "Siempre") y empezará a escuchar.
+- Usa menos memoria para las fotos de contactos y las imágenes de fondo, incluso las muy grandes.

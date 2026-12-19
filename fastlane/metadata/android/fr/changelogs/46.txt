@@ -1,0 +1,3 @@
+- Nouveau bouton « Partager Korvy » dans Paramètres et À propos : envoyez Korvy à un ami avec l'app de votre choix. Korvy n'envoie rien lui-même.
+- Le bouton vocal des écouteurs Bluetooth et des lunettes connectées peut maintenant ouvrir l'assistant de Korvy. Appuyez, choisissez Korvy (et « Toujours ») et il se met à écouter.
+- Utilise moins de mémoire pour les photos des contacts et les images de fond, même très grandes.
