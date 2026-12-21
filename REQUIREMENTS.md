@@ -259,6 +259,11 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-20: **0.19.7** (code 47): fixes the crashes Play reported on 0.19.5 and 0.19.6 (`DeadSystemException`,
+  `BadParcelableException` from `LauncherApps.getActivityList`, on Motorola and Infinix phones). `core/Reloader` retries a
+  failed read (0.3, 1, 3, 10 s), then keeps the current list and tries again on the next return home; requests that
+  pile up share one read. Unit tests cover it; the exact crash was not reproduced (killing the system process on an
+  emulator), so watch Play's crash page for `AppRepository.readApps`.
 - 2026-12-18: **0.19.6** (code 46): small Developer options clean-up. Notes repeat the recent changes (sharing, headset
   voice button, memory), as the owner asked.
 - 2026-12-15: **0.19.5 released** (code 45): Share Korvy. Unit tests pass; release build launches on the 4a (444 ms, no crash).

@@ -114,6 +114,7 @@ class MainActivity : FragmentActivity() {
     override fun onResume() {
         super.onResume()
         onScreen = true
+        vm.reloadAppsIfFailed()
         vm.refreshSuggestions() // the time of day has probably changed
         vm.refreshDefaultHome()
         vm.refreshContactsGranted()

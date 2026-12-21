@@ -12,6 +12,7 @@ import android.util.LruCache
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
+import app.korvy.launcher.core.Reloader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -59,7 +60,19 @@ class AppRepository(private val context: Context) {
         onChanged?.invoke()
     }
 
-    suspend fun refresh() = withContext(Dispatchers.IO) {
+    private val reloader = Reloader(read = ::readApps) { (list, newInfos) ->
+        synchronized(infos) { infos.clear(); infos.putAll(newInfos) }
+        _apps.value = list
+    }
+
+    /** True when the last refresh got no answer from Android; the list is the one from before (or still empty). */
+    val refreshFailed get() = reloader.failed
+
+    /** Never throws when Android's app service is down or busy: it tries again, then keeps the current list. */
+    suspend fun refresh() = withContext(Dispatchers.IO) { reloader.reload() }
+
+    /** All profiles or nothing: a partial list would make the missing apps look uninstalled. */
+    private fun readApps(): Pair<List<AppEntry>, Map<String, LauncherActivityInfo>> {
         val own = context.packageName
         val list = ArrayList<AppEntry>()
         val newInfos = HashMap<String, LauncherActivityInfo>()
@@ -75,8 +88,7 @@ class AppRepository(private val context: Context) {
             }
         }
         list.sortWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.label })
-        synchronized(infos) { infos.clear(); infos.putAll(newInfos) }
-        _apps.value = list
+        return list to newInfos
     }
 
     /** Loads (and caches) an icon at [sizePx]. Call off the main thread. */

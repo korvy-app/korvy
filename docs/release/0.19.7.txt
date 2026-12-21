@@ -1,0 +1,2 @@
+- Fixes a crash that could happen when Android was too busy to answer Korvy, or was restarting. Korvy now tries again and keeps your apps on screen.
+- Less work in the background when many apps update at once.

@@ -251,6 +251,9 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
         }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, Results(emptyList(), emptyList()))
 
+    /** Back on the home screen: load the app list again if Android couldn't give it last time. */
+    fun reloadAppsIfFailed() { if (repo.refreshFailed) viewModelScope.launch { repo.refresh() } }
+
     fun refreshSuggestions() {
         viewModelScope.launch {
             val p = _privacy.value
