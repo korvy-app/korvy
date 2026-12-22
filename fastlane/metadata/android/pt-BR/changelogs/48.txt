@@ -1,0 +1,2 @@
+- Corrige um fechamento na tela inicial quando havia pouco espaço, por exemplo em tela dividida ou com tamanho de exibição grande e pastas na tela inicial.
+- Corrige um fechamento que podia acontecer quando o Android estava ocupado demais para responder ao Korvy ou estava reiniciando. Agora o Korvy tenta de novo e mantém seus apps na tela.

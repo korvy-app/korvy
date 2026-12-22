@@ -1,0 +1,2 @@
+- Corrige un plantage de l'écran d'accueil quand la place manquait, par exemple en écran partagé ou avec une grande taille d'affichage et des dossiers sur l'écran d'accueil.
+- Corrige un plantage possible quand Android était trop occupé pour répondre à Korvy ou redémarrait. Korvy réessaie maintenant et garde vos apps à l'écran.

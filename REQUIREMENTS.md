@@ -259,6 +259,11 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-22: **0.19.8** (code 48): Play (Dec 22) shows no `getActivityList` crashes on 0.19.7. Fixes the remaining
+  Compose crash (`CornerBasedShape.createOutline`, IllegalArgumentException, Redmi and Motorola, versions 45–47): a home
+  cell shorter than 30 dp (split screen, large display size) gave a negative icon size, so the folder icon got a
+  negative corner. `core/homeIconSizeDp` keeps it at zero or above (tested); `FolderIcon` and `AppIcon` draw nothing
+  at size 0. Notes in all five languages (0.19.7's went out in English only).
 - 2026-12-20: **0.19.7** (code 47): fixes the crashes Play reported on 0.19.5 and 0.19.6 (`DeadSystemException`,
   `BadParcelableException` from `LauncherApps.getActivityList`, on Motorola and Infinix phones). `core/Reloader` retries a
   failed read (0.3, 1, 3, 10 s), then keeps the current list and tries again on the next return home; requests that

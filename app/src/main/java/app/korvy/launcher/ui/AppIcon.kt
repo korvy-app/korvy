@@ -23,6 +23,7 @@ import kotlinx.coroutines.withContext
 /** An app icon, loaded off the main thread and cached; a soft placeholder shows for the first frame. */
 @Composable
 fun AppIcon(app: AppEntry, repo: AppRepository, size: Dp = 52.dp, modifier: Modifier = Modifier) {
+    if (size <= 0.dp) return // no room (a very short window); also keeps the icon loader from asking for 0 px
     val px = with(LocalDensity.current) { size.roundToPx() }
     val icon by produceState<ImageBitmap?>(null, app.key, px) {
         value = withContext(Dispatchers.IO) { repo.icon(app.key, px) }

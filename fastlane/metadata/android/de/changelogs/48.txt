@@ -1,0 +1,2 @@
+- Behebt einen Absturz auf dem Startbildschirm bei sehr wenig Platz, zum Beispiel im geteilten Bildschirm oder mit großer Anzeigegröße und Ordnern auf dem Startbildschirm.
+- Behebt einen Absturz, wenn Android zu beschäftigt war, um Korvy zu antworten, oder gerade neu startete. Korvy versucht es jetzt erneut und lässt deine Apps auf dem Bildschirm.

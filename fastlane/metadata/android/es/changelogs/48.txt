@@ -1,0 +1,2 @@
+- Corrige un cierre en la pantalla de inicio cuando había muy poco espacio, por ejemplo en pantalla dividida o con un tamaño de pantalla grande y carpetas en la pantalla de inicio.
+- Corrige un cierre que podía ocurrir cuando Android estaba demasiado ocupado para responder a Korvy o se estaba reiniciando. Ahora Korvy lo intenta de nuevo y mantiene tus apps en pantalla.

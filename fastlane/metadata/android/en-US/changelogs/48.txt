@@ -1,0 +1,2 @@
+- Fixes a crash on the home screen when there was very little room, for example in split screen or with a large display size and folders on the home screen.
+- Fixes a crash that could happen when Android was too busy to answer Korvy, or was restarting. Korvy now tries again and keeps your apps on screen.

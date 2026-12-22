@@ -42,6 +42,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.korvy.launcher.core.Folder
@@ -56,7 +57,8 @@ fun folderEntry(cellValue: String, f: Folder) = AppEntry(cellValue, f.name, "", 
 /** A folder's icon: up to four of its apps in a rounded square. */
 @Composable
 fun FolderIcon(f: Folder, apps: Map<String, AppEntry>, repo: AppRepository, size: Dp) {
-    val inner = (size - 10.dp) / 2
+    if (size <= 0.dp) return // a very short window leaves no room; a negative corner would crash Compose
+    val inner = ((size - 10.dp) / 2).coerceAtLeast(0.dp)
     Box(Modifier.size(size).clip(RoundedCornerShape(size * 0.28f)).background(Color.White.copy(alpha = 0.28f)).padding(3.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             f.keys.mapNotNull(apps::get).take(4).chunked(2).forEach { row ->

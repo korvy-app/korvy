@@ -57,8 +57,10 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import app.korvy.launcher.core.homeIconSizeDp
 import androidx.compose.ui.unit.sp
 import app.korvy.launcher.core.HomeGrid
 import app.korvy.launcher.data.AppEntry
@@ -358,7 +360,7 @@ private fun GridPage(
                     var showMenu by remember(value) { mutableStateOf(false) }
                     val alpha by animateFloatAsState(if (isSource) 0f else 1f, Motion.fade(animations, 120), label = "source")
                     Box(contentAlignment = Alignment.Center) {
-                        FolderTile(folder, apps, repo, minOf(52.dp, ch - 30.dp),
+                        FolderTile(folder, apps, repo, homeIconSizeDp(ch.value).dp,
                             Modifier.width(cw).graphicsLayer { this.alpha = alpha }.clip(RoundedCornerShape(14.dp))
                                 .appGestures(entry, cell, drag, onTap = { onOpenFolder(value.removePrefix(HomeGrid.FOLDER)) }, onMenu = { showMenu = it })
                                 .testTag("home_folder_${folder.name}"))
@@ -378,7 +380,7 @@ private fun GridPage(
                                 .clip(RoundedCornerShape(14.dp))
                                 .appGestures(app, cell, drag, onTap = { onLaunch(app) }, onMenu = { showMenu = it })
                                 .testTag("home_app_${app.label}"),
-                            iconSize = minOf(52.dp, ch - 30.dp),
+                            iconSize = homeIconSizeDp(ch.value).dp,
                         )
                         menu(app, showMenu) { showMenu = false }
                     }
