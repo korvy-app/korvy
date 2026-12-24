@@ -259,6 +259,12 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-23: Vitals check with the new `scripts/play_vitals.py` (Play Developer Reporting API, same key). All 11
+  crash issues are on versions 45-47 and are covered: `AppRepository.refresh` BadParcelable/DeadSystem (and the
+  obfuscated `fh.p` ones) stop at 46 (fixed in 0.19.7); every Compose IllegalArgumentException is
+  `CornerBasedShape.createOutline` from the home pager, the folder corner fixed in 0.19.8 (the only computed corner
+  in the app). One ANR (v46, Infinix, Android 13, "Input dispatching timed out (No focused window)", main thread idle,
+  no app frames): not actionable. No reports on 48 yet (released Dec 22; data lags). No new release needed.
 - 2026-12-22: **0.19.8** (code 48): Play (Dec 22) shows no `getActivityList` crashes on 0.19.7. Fixes the remaining
   Compose crash (`CornerBasedShape.createOutline`, IllegalArgumentException, Redmi and Motorola, versions 45–47): a home
   cell shorter than 30 dp (split screen, large display size) gave a negative icon size, so the folder icon got a

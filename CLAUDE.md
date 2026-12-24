@@ -33,6 +33,7 @@ export JAVA_HOME=$(/usr/libexec/java_home -v 20)
 ./scripts/build-upload.sh            # Play upload bundle, signed with the upload key (RELEASE_* in local.properties)
 ./scripts/build-foss-release.sh      # FOSS APK for GitHub Releases / Obtainium, signed with the FOSS key (FOSS_* in local.properties; never change it)
 ./scripts/play-upload.sh upload app/build/outputs/bundle/playRelease/app-play-release.aab --track internal --notes FILE --draft
+~/.local/share/play-venv/bin/python scripts/play_vitals.py issues|reports ID|rates   # Android vitals (crashes, ANRs); data lags 1-2 days
 ```
 - Same toolchain as the owner's other app (Piano Notes): Kotlin, Compose, Material 3, minSdk 26, target 37,
   AGP 9.5. AGP 9 turns on R8 full mode: anything created by reflection needs keep rules; check a release
