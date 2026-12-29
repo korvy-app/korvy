@@ -61,6 +61,28 @@ class HomeWidgetsTest {
         assertEquals(WidgetPlace(0, 2, 3), w.widgets[5]) // grew upward to fit
     }
 
+    @Test fun addWidgetOnPlacesOnTheViewedPage() {
+        val g = HomeGrid(4, 5, pages = 2)
+        val w = g.addWidgetOn(1, id = 9, rows = 2)       // viewing page 2
+        assertEquals(WidgetPlace(1, 0, 2), w.widgets[9]) // lands on page 2, not page 1
+        assertEquals(2, w.pages)
+    }
+
+    @Test fun addWidgetOnTheSparePageCreatesIt() {
+        val g = HomeGrid(4, 5, pages = 1)
+        val w = g.addWidgetOn(1, id = 9, rows = 2)       // page 1 doesn't exist yet (the spare)
+        assertEquals(WidgetPlace(1, 0, 2), w.widgets[9])
+        assertEquals(2, w.pages)                         // created
+    }
+
+    @Test fun addWidgetOnFallsBackWhenThePageIsFullOrOutOfRange() {
+        val full = g.placeWidget(1, 0, 0, 5)             // page 0 fully covered by a widget
+        val w = full.addWidgetOn(0, id = 9, rows = 2)    // no room on page 0
+        assertEquals(1, w.widgets[9]!!.page)             // fell back to a new page
+        val oor = g.addWidgetOn(7, id = 9, rows = 2)     // page 7 out of range on a 1-page grid
+        assertEquals(WidgetPlace(0, 0, 2), oor.widgets[9]) // fell back to the first free rows
+    }
+
     @Test fun resizingOverAnotherWidgetPushesItOutInsteadOfOverlapping() {
         val w = g.placeWidget(1, 0, 0, 1).placeWidget(2, 0, 1, 1) // widget 1 at row 0, widget 2 at row 1
         val grown = w.resizeWidget(1, 2)                           // widget 1 grows down into widget 2's row

@@ -227,6 +227,25 @@ data class HomeGrid(
         return if (pages < MAX_PAGES) placeWidget(id, pages, 0, h) else this
     }
 
+    /**
+     * Adds widget [id], [rows] high, on [page] when it fits there — including the empty page just past the last
+     * one (which this creates), so a widget added while the user is viewing a page lands on that page. Falls back
+     * to the first free rows on any page (or a new page) when [page] is out of range or has no room.
+     */
+    fun addWidgetOn(page: Int, id: Int, rows: Int): HomeGrid {
+        val h = rows.coerceIn(1, this.rows)
+        if (page in 0..pages && page < MAX_PAGES) {
+            val rowsToTry = if (page == pages) listOf(0) else (0..this.rows - h).filter { r ->
+                (r until r + h).all { row -> (0 until cols).all { c -> val cell = page * pageSize + row * cols + c; cell !in cells && !blocked(cell) } }
+            }
+            for (r in rowsToTry) {
+                val g = placeWidget(id, page, r, h)
+                if (g.widgets.containsKey(id)) return g
+            }
+        }
+        return addWidget(id, h)
+    }
+
     fun removeWidget(id: Int): HomeGrid = copy(widgets = widgets - id)
 
     /** Widget [id] resized to [rows] rows, staying where it is (moved up if needed). */

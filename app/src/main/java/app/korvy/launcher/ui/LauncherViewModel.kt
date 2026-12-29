@@ -80,6 +80,8 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     val query = MutableStateFlow("")
     /** Bumped when the drawer should take keyboard focus (opened from the search bar). */
     val focusSearch = MutableStateFlow(0)
+    /** The home page the user is currently viewing, so a newly added widget lands on it. Set by the UI. */
+    var homePage = 0
     private val _suggested = MutableStateFlow<List<String>>(emptyList())
 
     /**
@@ -172,7 +174,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
         for (w in placed.filter { it.id !in g.widgets }) {
             val rows = store.startRows(w)
             g = if (moving && nextRow + rows <= g.rows) g.placeWidget(w.id, 0, nextRow, rows).also { nextRow += rows }
-                else g.addWidget(w.id, rows)
+                else g.addWidgetOn(homePage, w.id, rows) // the page the user is viewing, so a widget lands where they added it
         }
         if (moving) store.markMovedIntoGrid()
         if (g != g0) la.settings.setHomeGrid(g.compact())

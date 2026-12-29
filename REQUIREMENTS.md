@@ -259,6 +259,16 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-29: **Home pages discoverable (fix for the "can't reach pages 2/3" report).** Two changes: (1) the
+  home always keeps one empty page past the last that you can swipe to even when idle (its dot shows hollow,
+  as the drag-time "new page" already did) — reuses the existing trailing-page machinery, just ungated from
+  drag-only; dropping onto it makes it real and a fresh spare appears. (2) A newly added widget lands on the
+  page you're *viewing* (`HomeGrid.addWidgetOn(page, …)`, fed by `vm.homePage`) instead of always the first
+  free page — so you swipe to a new page and add a widget there. New unit tests (addWidgetOn: viewed page,
+  spare-page creation, fallbacks); all pass. Verified on the Pixel 4a: idle 1-page home shows the hollow
+  spare dot; adding a widget while viewing the spare page created page 2 and placed it there (grid
+  `…|#4=1.0.1`), with a fresh spare after; crash:0. Not yet released. Drawer-swipe sensitivity (next):
+  reproduced — needs ~200px (~73dp) upward drag and ignores fast flicks; fix would be velocity-aware.
 - 2026-12-29: **Play reviews triage.** Three text reviews in the last 7 days (`play_reviews.py`): a 5★ (pt),
   and two with bugs/suggestions. Fixed the confirmed one: **resizing a widget over a neighbour made the
   neighbour vanish** — `placeWidget` swapped the displaced widget into the resized widget's *old* top row,
