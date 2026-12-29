@@ -265,9 +265,14 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
   which the now-taller footprint still covers, so they overlapped and one was hidden. Now the displaced
   widget is moved to free rows clear of the new footprint (or the resize is refused). Genuine drag-swaps
   between widgets are unchanged. Regression test `resizingOverAnotherWidgetPushesItOutInsteadOfOverlapping`;
-  all unit tests pass. Still open (reported): can't swipe to home pages 2/3 (needs on-device repro — widget
-  touch likely eating the horizontal swipe, and/or no discoverable way to create pages), app-drawer swipe
-  feels insensitive (60dp threshold), and feature requests (widget stacks, more pages, aesthetics).
+  all unit tests pass. Reproduced the "can't swipe to home pages 2/3" report on the Pixel 4a (seeded
+  2-page grids via the DataStore): paging works fine on empty pages AND over widgets — swiping over both a
+  Calendar month widget and a Chrome-bookmarks ListView still turned the page, so widgets do NOT eat the
+  swipe here. Root cause is page *discoverability*: empty pages are auto-compacted away and new pages are
+  only made by dragging an item/widget to the right edge mid-drag (no visible "add page" affordance), so a
+  user who wants to organise widgets onto pages 2/3 can't easily create them — "can't go to page 2/3"
+  because they don't exist for them. Proposed fix: a discoverable way to add/reach a new page. Also open:
+  app-drawer swipe feels insensitive (60dp threshold), and feature requests (widget stacks, aesthetics).
 - 2026-12-23: Vitals check with the new `scripts/play_vitals.py` (Play Developer Reporting API, same key). All 11
   crash issues are on versions 45-47 and are covered: `AppRepository.refresh` BadParcelable/DeadSystem (and the
   obfuscated `fh.p` ones) stop at 46 (fixed in 0.19.7); every Compose IllegalArgumentException is
