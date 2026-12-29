@@ -154,13 +154,24 @@ data class HomeGrid(
         if (page !in 0 until g.pages) return this
         val old = g.widgets[id]
         val others = g.widgets - id
-        // Another widget in the way: swap places when it fits in the old spot, otherwise refuse.
+        // Another widget in the way: move it out, then refuse if it can't be placed clear.
         val hit = others.filter { (_, w) -> w.page == page && w.row < top + h && top < w.row + w.rows }
         var rest = others
         if (hit.isNotEmpty()) {
             if (old == null || hit.size > 1) return this
             val (otherId, ow) = hit.entries.first()
-            val swapped = WidgetPlace(old.page, old.row.coerceAtMost(this.rows - ow.rows), ow.rows)
+            val oldTop = old.row.coerceAtMost(this.rows - ow.rows)
+            // A move frees the old spot, so swap the other widget into it. A resize that grew over the other
+            // widget does NOT free the old spot (the bigger footprint still covers it), so the other widget
+            // must go to free rows that don't overlap the new footprint — otherwise it would stack and vanish.
+            val oldFree = old.page != page || oldTop + ow.rows <= top || top + h <= oldTop
+            val onPage = (others - otherId).values.filter { it.page == page }
+            fun clear(row: Int) = row + ow.rows <= top || top + h <= row // not under the resized/moved widget's new footprint
+            val swapped = when {
+                oldFree -> WidgetPlace(old.page, oldTop, ow.rows)
+                else -> (0..this.rows - ow.rows).firstOrNull { r -> clear(r) && onPage.none { it.row < r + ow.rows && r < it.row + it.rows } }
+                    ?.let { WidgetPlace(page, it, ow.rows) } ?: return this
+            }
             if ((others - otherId).values.any { it.page == swapped.page && it.row < swapped.row + swapped.rows && swapped.row < it.row + it.rows }) return this
             rest = (others - otherId) + (otherId to swapped)
         }

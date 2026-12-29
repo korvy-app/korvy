@@ -60,4 +60,15 @@ class HomeWidgetsTest {
         val w = g.placeWidget(5, 0, 3, 1).resizeWidget(5, 3)
         assertEquals(WidgetPlace(0, 2, 3), w.widgets[5]) // grew upward to fit
     }
+
+    @Test fun resizingOverAnotherWidgetPushesItOutInsteadOfOverlapping() {
+        val w = g.placeWidget(1, 0, 0, 1).placeWidget(2, 0, 1, 1) // widget 1 at row 0, widget 2 at row 1
+        val grown = w.resizeWidget(1, 2)                           // widget 1 grows down into widget 2's row
+        assertEquals(WidgetPlace(0, 0, 2), grown.widgets[1])       // grew to rows 0-1
+        val b = grown.widgets[2]!!
+        assertTrue("widget 2 still overlaps widget 1: $b", b.row >= 2) // pushed clear, not stacked under it
+        // No two widgets on the page overlap.
+        val places = grown.widgets.values.filter { it.page == 0 }.sortedBy { it.row }
+        assertTrue("widgets overlap: $places", places.zipWithNext().all { (x, y) -> x.row + x.rows <= y.row })
+    }
 }

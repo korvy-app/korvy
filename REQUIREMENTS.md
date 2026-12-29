@@ -259,6 +259,15 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-29: **Play reviews triage.** Three text reviews in the last 7 days (`play_reviews.py`): a 5★ (pt),
+  and two with bugs/suggestions. Fixed the confirmed one: **resizing a widget over a neighbour made the
+  neighbour vanish** — `placeWidget` swapped the displaced widget into the resized widget's *old* top row,
+  which the now-taller footprint still covers, so they overlapped and one was hidden. Now the displaced
+  widget is moved to free rows clear of the new footprint (or the resize is refused). Genuine drag-swaps
+  between widgets are unchanged. Regression test `resizingOverAnotherWidgetPushesItOutInsteadOfOverlapping`;
+  all unit tests pass. Still open (reported): can't swipe to home pages 2/3 (needs on-device repro — widget
+  touch likely eating the horizontal swipe, and/or no discoverable way to create pages), app-drawer swipe
+  feels insensitive (60dp threshold), and feature requests (widget stacks, more pages, aesthetics).
 - 2026-12-23: Vitals check with the new `scripts/play_vitals.py` (Play Developer Reporting API, same key). All 11
   crash issues are on versions 45-47 and are covered: `AppRepository.refresh` BadParcelable/DeadSystem (and the
   obfuscated `fh.p` ones) stop at 46 (fixed in 0.19.7); every Compose IllegalArgumentException is
