@@ -143,6 +143,9 @@ fun AppDrawer(
                 if (completion != null) IconButton(onClick = { onQuery(query + completion) }, modifier = Modifier.testTag("accept_completion")) {
                     Icon(Icons.AutoMirrored.Outlined.KeyboardTab, stringResource(R.string.complete_to, query + completion))
                 } else if (query.isNotEmpty()) IconButton(onClick = { onQuery("") }) { Icon(Icons.Outlined.Close, "Clear") }
+                else if (onAsk != null) IconButton(onClick = { keyboard?.hide(); onAsk("") }, modifier = Modifier.testTag("open_assistant_drawer")) {
+                    Icon(Icons.Outlined.AutoAwesome, stringResource(R.string.assistant))
+                }
             },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
             keyboardActions = KeyboardActions(onGo = {

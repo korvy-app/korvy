@@ -132,6 +132,8 @@
     <string name="home_screen">Home screen</string>
     <string name="this_is_your_home_screen">This is your home screen app.</string>
     <string name="hold_a_widget_on_the">Hold a widget on the home screen to resize, move or remove it.</string>
+    <string name="home_search_bar">Search bar on the home screen</string>
+    <string name="home_search_bar_desc">Show the search bar (and the assistant button) at the bottom of the home screen. When off, swipe up for the app drawer to search, and hold the home screen to open Settings.</string>
     <string name="look_and_feel">Look and feel</string>
     <string name="web_search">Web search</string>
     <string name="searches_open_in_your_browser">Searches open in your browser.</string>

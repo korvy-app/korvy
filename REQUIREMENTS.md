@@ -259,6 +259,17 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-29: **Optional: hide the home-screen search bar (Nixon's review suggestion), for the next release.**
+  New setting **"Search bar on the home screen"** (Settings → Home screen, default **on** so nothing changes for
+  existing users). When off, the bottom bar (search + assistant + settings gear) is removed from the home screen;
+  search moves to the app drawer, Settings stays reachable via long-press on the home screen, and — when the
+  assistant (Pro) is enabled — the assistant becomes a one-tap ✨ in the drawer's search field (trailing icon,
+  opens the assistant with an empty prompt). `Settings.homeSearchBar` flag + `setHomeSearchBar`; Home.kt gates the
+  bottom Row on `showSearchBar`; Drawer.kt adds the ✨ trailing icon when `onAsk != null` and the field is empty.
+  No new core logic, so no new unit test; existing suite passes. Verified on the Pixel 4a: toggling off hides the
+  bar (widgets intact), drawer still opens on a flick and shows the ✨ which opens the assistant, long-press-home
+  opens Settings; crash:0. Not released yet (will ride the next version bump). Shipped 0.19.9 already covers the
+  three review bugs.
 - 2026-12-29: **Drawer-swipe sensitivity fix + release 0.19.9 (versionCode 49).** The swipe-up-to-open-the-drawer
   gesture is now velocity-aware: a quick upward flick opens the drawer once it passes a small 12dp gate and
   exceeds ~500dp/s, and the deliberate-drag distance threshold dropped from 60dp to 48dp. Uses a `VelocityTracker`

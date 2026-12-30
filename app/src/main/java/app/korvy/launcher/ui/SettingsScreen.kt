@@ -100,6 +100,11 @@ fun SettingsScreen(
                     OutlinedButton(onClick = { vm.open(Screen.WIDGETS) }, modifier = Modifier.testTag("add_widget")) { Text(stringResource(R.string.add_a_widget)) }
                 }
                 Note(stringResource(R.string.hold_a_widget_on_the))
+                Toggle(
+                    stringResource(R.string.home_search_bar),
+                    stringResource(R.string.home_search_bar_desc),
+                    s.homeSearchBar, "toggle_home_search_bar",
+                ) { vm.setHomeSearchBar(it) }
                 GridSizeSetting(s, vm)
             }
             item {

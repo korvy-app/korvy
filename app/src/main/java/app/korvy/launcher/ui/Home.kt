@@ -90,6 +90,7 @@ fun HomeScreen(
     drag: DragController? = null,
     grid: @Composable (Modifier) -> Unit = { Spacer(it) },
     onOpenAssistant: (() -> Unit)? = null,
+    showSearchBar: Boolean = true,
     widgets: @Composable () -> Unit = {},
 ) {
     val threshold = with(LocalDensity.current) { 48.dp.toPx() }
@@ -148,28 +149,30 @@ fun HomeScreen(
                     suggestions.take(5).forEach { app -> SuggestedApp(app, repo, onLaunch, menu, drag) }
                 }
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Row(
-                    Modifier
-                        .weight(1f)
-                        .height(52.dp)
-                        .clip(RoundedCornerShape(26.dp))
-                        .background(Color.White.copy(alpha = 0.16f))
-                        .clickable(onClick = onOpenSearch)
-                        .padding(horizontal = 18.dp)
-                        .testTag("search_bar"),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(Icons.Outlined.Search, contentDescription = null, tint = Color.White)
-                    Spacer(Modifier.width(12.dp))
-                    Text(if (onOpenAssistant != null) stringResource(R.string.search) else stringResource(R.string.search_apps_and_web), color = Color.White.copy(alpha = 0.85f),
-                        style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                if (onOpenAssistant != null) IconButton(onClick = onOpenAssistant, modifier = Modifier.testTag("open_assistant")) {
-                    Icon(Icons.Outlined.AutoAwesome, contentDescription = stringResource(R.string.assistant), tint = Color.White)
-                }
-                IconButton(onClick = onOpenSettings, modifier = Modifier.testTag("open_settings")) {
-                    Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.settings), tint = Color.White)
+            if (showSearchBar) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Row(
+                        Modifier
+                            .weight(1f)
+                            .height(52.dp)
+                            .clip(RoundedCornerShape(26.dp))
+                            .background(Color.White.copy(alpha = 0.16f))
+                            .clickable(onClick = onOpenSearch)
+                            .padding(horizontal = 18.dp)
+                            .testTag("search_bar"),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(Icons.Outlined.Search, contentDescription = null, tint = Color.White)
+                        Spacer(Modifier.width(12.dp))
+                        Text(if (onOpenAssistant != null) stringResource(R.string.search) else stringResource(R.string.search_apps_and_web), color = Color.White.copy(alpha = 0.85f),
+                            style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    if (onOpenAssistant != null) IconButton(onClick = onOpenAssistant, modifier = Modifier.testTag("open_assistant")) {
+                        Icon(Icons.Outlined.AutoAwesome, contentDescription = stringResource(R.string.assistant), tint = Color.White)
+                    }
+                    IconButton(onClick = onOpenSettings, modifier = Modifier.testTag("open_settings")) {
+                        Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.settings), tint = Color.White)
+                    }
                 }
             }
         }

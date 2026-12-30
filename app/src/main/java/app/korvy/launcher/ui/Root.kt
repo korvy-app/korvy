@@ -149,6 +149,7 @@ fun Root(vm: LauncherViewModel, host: Host) {
                     onOpenFolder = { vm.openFolder.value = it }, onUngroup = vm::ungroup,
                     widget = { id, cell, rows, w, h -> HomeWidget(vm, id, cell, rows, w, h, drag) }) },
                 onOpenAssistant = if (settings.assistant) ({ vm.openAssistant() }) else null,
+                showSearchBar = settings.homeSearchBar,
             ) }
             // During a drag that started in the list, the list stays composed (it owns the gesture) but invisible.
             val listDrag = drag.drag?.let { it.fromCell == null } == true
