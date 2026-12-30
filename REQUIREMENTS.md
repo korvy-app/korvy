@@ -259,6 +259,9 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-30: **Release 0.19.12 (versionCode 52)**: the pager-freeze / drawer-on-sideways-swipe fix (below), to all 3
+  Play tracks at 100% + GitHub FOSS. Notes in five languages repeat the recent changes (stacks, hide search bar,
+  drawer flick, reachable pages, resize fix) with the new fix first. Release APK launch-checked on the 4a (474 ms, crash:0).
 - 2026-12-30: **Fix: home pages stop swiping (and holds/swipes open Settings then the drawer).** Owner's screen
   recording (with touch dots): on page 2 of 3, sideways swipes never turned the page, and holds opened Settings
   followed by the app drawer; reached by playing with a widget (also seen on older versions). Cause: holding a widget
@@ -273,7 +276,7 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
   the Pixel 4a before the fix (hold widget, lift without moving, close menu: three swipes, page never changed) and
   verified after: pages swipe both ways, drifting sideways swipe turns the page without the drawer, swipe-up and quick
   flick still open the drawer, hold-empty-then-move opens Settings only, widget menu, stack swipe and widget drag
-  (stack moved row 0→3) all work; crash:0. Unit tests pass. Not released yet.
+  (stack moved row 0→3) all work; crash:0. Unit tests pass. Released in 0.19.12.
 - 2026-12-29: **Release 0.19.11 (versionCode 51): widget stacks**, to all 3 Play tracks at 100% + GitHub FOSS. As the
   owner asked, the notes list every recent change (widget stacks, hide-search-bar option, drawer flick, reachable
   home pages, widget-resize fix), in all five languages (`fastlane/metadata/android/*/changelogs/51.txt`); 0.19.10's

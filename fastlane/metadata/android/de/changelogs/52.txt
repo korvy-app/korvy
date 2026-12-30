@@ -1,0 +1,7 @@
+- Behoben: Startseiten ließen sich nach langem Drücken auf ein Widget nicht mehr wischen, und seitliches Wischen konnte die App-Übersicht öffnen.
+- Neu: Widget-Stapel. Zieh ein Widget auf ein anderes, wische seitlich.
+- Neu: Suchleiste ausblendbar (Einstellungen → Startbildschirm).
+- App-Übersicht mit schnellem Wischen nach oben öffnen.
+- Weitere Seiten leichter erreichbar; neue Widgets auf der angezeigten Seite.
+- Widgetgröße ändern blendet das Nachbar-Widget nicht mehr aus.
+Danke!

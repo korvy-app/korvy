@@ -1,0 +1,7 @@
+- Fixed: home pages could stop swiping after holding a widget, and sideways swipes could open the app drawer.
+- New: widget stacks. Drop a widget onto another, then swipe sideways to switch.
+- New: hide the search bar on the home screen (Settings → Home screen).
+- Swipe up for the app drawer with a quick flick.
+- Extra home pages are easier to reach; new widgets land on the page you're viewing.
+- Resizing a widget no longer hides its neighbor.
+Thanks to everyone who reported these in reviews!

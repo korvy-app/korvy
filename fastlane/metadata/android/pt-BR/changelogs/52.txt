@@ -1,0 +1,7 @@
+- Corrigido: as páginas podiam parar de deslizar depois de segurar um widget, e deslizar para o lado podia abrir a gaveta de apps.
+- Novo: pilhas de widgets. Solte um widget sobre outro e deslize para o lado.
+- Novo: oculte a barra de pesquisa (Configurações → Tela inicial).
+- Abra a gaveta de apps com um gesto rápido para cima.
+- Páginas extras mais fáceis de alcançar; novos widgets vão para a página que você vê.
+- Redimensionar um widget não esconde mais o do lado.
+Obrigado pelas avaliações!

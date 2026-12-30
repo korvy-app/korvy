@@ -1,0 +1,7 @@
+- Corregido: las páginas podían dejar de deslizarse tras mantener pulsado un widget, y deslizar de lado podía abrir el cajón de apps.
+- Nuevo: pilas de widgets. Suelta un widget sobre otro y desliza de lado.
+- Nuevo: oculta la barra de búsqueda del inicio (Ajustes → Pantalla de inicio).
+- Abre el cajón de apps con un gesto rápido hacia arriba.
+- Páginas extra más fáciles de alcanzar; los widgets nuevos van a la página que ves.
+- Redimensionar un widget ya no oculta el de al lado.
+¡Gracias!

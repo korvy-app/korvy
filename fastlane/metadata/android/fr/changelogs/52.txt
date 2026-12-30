@@ -1,0 +1,7 @@
+- Corrigé : les pages pouvaient ne plus défiler après un appui long sur un widget, et balayer sur le côté pouvait ouvrir le tiroir d'apps.
+- Nouveau : piles de widgets. Déposez un widget sur un autre, balayez sur le côté.
+- Nouveau : masquez la barre de recherche (Paramètres → Écran d'accueil).
+- Ouvrez le tiroir d'apps d'un geste rapide vers le haut.
+- Pages en plus faciles à atteindre ; nouveaux widgets sur la page affichée.
+- Redimensionner un widget ne masque plus son voisin.
+Merci !
