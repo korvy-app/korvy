@@ -9,6 +9,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -91,7 +92,10 @@ fun HomeScreen(
     onOpenAssistant: (() -> Unit)? = null,
     widgets: @Composable () -> Unit = {},
 ) {
-    val threshold = with(LocalDensity.current) { 60.dp.toPx() }
+    val threshold = with(LocalDensity.current) { 48.dp.toPx() }
+    // A quick upward flick opens the drawer even before it travels the full distance.
+    val flingGate = with(LocalDensity.current) { 12.dp.toPx() }
+    val flingVelocity = with(LocalDensity.current) { 500.dp.toPx() }
     Box(
         Modifier
             .fillMaxSize()
@@ -101,10 +105,18 @@ fun HomeScreen(
                 // the touch, so an icon that is already being dragged (its moves consumed) wins.
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
+                    val tracker = VelocityTracker()
+                    tracker.addPosition(down.uptimeMillis, down.position)
                     var total = 0f
                     while (true) {
                         val c = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
-                        if (!c.pressed || c.isConsumed) break
+                        if (c.isConsumed) break
+                        if (!c.pressed) {
+                            // Finger lifted before the distance threshold: open on a fast upward flick.
+                            if (total < -flingGate && tracker.calculateVelocity().y < -flingVelocity) onOpenDrawer()
+                            break
+                        }
+                        tracker.addPosition(c.uptimeMillis, c.position)
                         total += c.positionChange().y
                         if (total < -threshold) { c.consume(); onOpenDrawer(); break }
                     }

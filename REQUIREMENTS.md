@@ -259,6 +259,13 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-29: **Drawer-swipe sensitivity fix + release 0.19.9 (versionCode 49).** The swipe-up-to-open-the-drawer
+  gesture is now velocity-aware: a quick upward flick opens the drawer once it passes a small 12dp gate and
+  exceeds ~500dp/s, and the deliberate-drag distance threshold dropped from 60dp to 48dp. Uses a `VelocityTracker`
+  in `Home.kt`; on finger-lift before the distance threshold it checks the fling velocity. Verified on the
+  Pixel 4a: a ~110px fast flick (previously ignored — needed ~200px) opens the drawer; a slow/medium short drag
+  stays home; long-press-empty-for-Settings unchanged; crash:0. This 0.19.9 release bundles the three review bug
+  fixes: widget-resize vanish, home-page discoverability, and drawer sensitivity.
 - 2026-12-29: **Home pages discoverable (fix for the "can't reach pages 2/3" report).** Two changes: (1) the
   home always keeps one empty page past the last that you can swipe to even when idle (its dot shows hollow,
   as the drag-time "new page" already did) — reuses the existing trailing-page machinery, just ungated from
