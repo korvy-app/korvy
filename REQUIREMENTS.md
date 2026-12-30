@@ -259,6 +259,10 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-29: **Release 0.19.10 (versionCode 50).** Ships the hide-home-search-bar option (below) on top of the
+  0.19.9 bug fixes. Because 0.19.10 was submitted while 0.19.9 was still in review (so 0.19.9 never reaches
+  production users), the 0.19.10 store/GitHub notes **combine** both: the three bug fixes *and* the new option,
+  so the fixes aren't lost. All 3 Play tracks at 100% + GitHub FOSS release.
 - 2026-12-29: **Optional: hide the home-screen search bar (Nixon's review suggestion), for the next release.**
   New setting **"Search bar on the home screen"** (Settings → Home screen, default **on** so nothing changes for
   existing users). When off, the bottom bar (search + assistant + settings gear) is removed from the home screen;
