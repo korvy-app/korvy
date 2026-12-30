@@ -259,6 +259,21 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-30: **Fix: home pages stop swiping (and holds/swipes open Settings then the drawer).** Owner's screen
+  recording (with touch dots): on page 2 of 3, sideways swipes never turned the page, and holds opened Settings
+  followed by the app drawer; reached by playing with a widget (also seen on older versions). Cause: holding a widget
+  sets `DragController.holding`, which disables the home pager (so a sideways drag reaches the widget). Only the
+  widget's release callback cleared it, and when the finger lifted with no move after the long-press, `WidgetView`
+  intercepted that lift (the child got a cancel, `onTouchEvent` never saw it), so `onRelease` never ran and the
+  pager stayed frozen for good. With the pager frozen nothing consumed sideways swipes, so the 0.19.9 flick detector
+  read their upward drift as a drawer flick. Fixes: (1) `WidgetView` ends the hold on an intercepted lift/cancel and
+  on detach; (2) safety net: every fresh first touch on home clears any stale hold or drag (Initial pass);
+  (3) closing the widget menu (dismiss or item) ends the hold; (4) the drawer swipe ignores mostly-sideways gestures;
+  (5) once a hold opens Settings, the rest of that touch is consumed so it can't also open the drawer. Reproduced on
+  the Pixel 4a before the fix (hold widget, lift without moving, close menu: three swipes, page never changed) and
+  verified after: pages swipe both ways, drifting sideways swipe turns the page without the drawer, swipe-up and quick
+  flick still open the drawer, hold-empty-then-move opens Settings only, widget menu, stack swipe and widget drag
+  (stack moved row 0→3) all work; crash:0. Unit tests pass. Not released yet.
 - 2026-12-29: **Release 0.19.11 (versionCode 51): widget stacks**, to all 3 Play tracks at 100% + GitHub FOSS. As the
   owner asked, the notes list every recent change (widget stacks, hide-search-bar option, drawer flick, reachable
   home pages, widget-resize fix), in all five languages (`fastlane/metadata/android/*/changelogs/51.txt`); 0.19.10's

@@ -112,9 +112,22 @@ class WidgetView(context: Context) : AppWidgetHostView(context) {
         when (ev.actionMasked) {
             MotionEvent.ACTION_DOWN -> { longPressed = false; dragging = false; downX = ev.x; downY = ev.y; postDelayed(longPress, ViewConfiguration.getLongPressTimeout().toLong()) }
             MotionEvent.ACTION_MOVE -> if (!longPressed && (abs(ev.x - downX) > slop || abs(ev.y - downY) > slop)) removeCallbacks(longPress)
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> removeCallbacks(longPress)
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                removeCallbacks(longPress)
+                // Held, then lifted with no move in between: intercepting this event hands it to no one (the
+                // child gets a cancel, onTouchEvent never sees it), so end the hold here or it sticks and the
+                // home pages stop swiping.
+                if (longPressed) { onRelease?.invoke(); longPressed = false; dragging = false; return true }
+            }
         }
         return longPressed
+    }
+
+    override fun onDetachedFromWindow() {
+        removeCallbacks(longPress)
+        if (longPressed) { if (dragging) onDragEnd?.invoke(false) else onRelease?.invoke() }
+        longPressed = false; dragging = false
+        super.onDetachedFromWindow()
     }
 
     /** Window coordinates of a touch (the launcher draws edge to edge, so window = what Compose calls root). */

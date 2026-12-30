@@ -43,6 +43,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -105,13 +106,17 @@ fun HomeWidget(vm: LauncherViewModel, id: Int, cell: Int, rows: Int, width: andr
             },
             modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(16.dp)),
         )
-        DropdownMenu(menu, { menu = false }) {
+        // Closing the menu, or this widget leaving the screen while held, always ends the hold: a hold that
+        // outlives its touch keeps the home pages from swiping.
+        val closeMenu = { menu = false; if (drag.drag == null) drag.holding = false }
+        DisposableEffect(Unit) { onDispose { if (menu) drag.holding = false } }
+        DropdownMenu(menu, closeMenu) {
             listOf(stringResource(R.string.widget_small), stringResource(R.string.widget_medium), stringResource(R.string.widget_large)).forEachIndexed { i, text ->
-                if (i + 1 != rows) DropdownMenuItem(text = { Text(text) }, onClick = { menu = false; vm.resizeWidget(id, i + 1) })
+                if (i + 1 != rows) DropdownMenuItem(text = { Text(text) }, onClick = { closeMenu(); vm.resizeWidget(id, i + 1) })
             }
-            DropdownMenuItem(text = { Text(stringResource(R.string.add_another_widget)) }, onClick = { menu = false; vm.open(Screen.WIDGETS) })
-            if (stacked) DropdownMenuItem(text = { Text(stringResource(R.string.remove_from_stack)) }, onClick = { menu = false; vm.unstackWidget(id) }, modifier = Modifier.testTag("widget_unstack"))
-            DropdownMenuItem(text = { Text(stringResource(R.string.remove)) }, onClick = { menu = false; store.remove(id) }, modifier = Modifier.testTag("widget_remove"))
+            DropdownMenuItem(text = { Text(stringResource(R.string.add_another_widget)) }, onClick = { closeMenu(); vm.open(Screen.WIDGETS) })
+            if (stacked) DropdownMenuItem(text = { Text(stringResource(R.string.remove_from_stack)) }, onClick = { closeMenu(); vm.unstackWidget(id) }, modifier = Modifier.testTag("widget_unstack"))
+            DropdownMenuItem(text = { Text(stringResource(R.string.remove)) }, onClick = { closeMenu(); store.remove(id) }, modifier = Modifier.testTag("widget_remove"))
         }
     }
 }

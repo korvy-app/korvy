@@ -47,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -101,6 +102,18 @@ fun HomeScreen(
         Modifier
             .fillMaxSize()
             .testTag("home")
+            .pointerInput(drag) {
+                // A new touch with no other finger down means any earlier hold or drag is over, even if its end
+                // never arrived (a missed lift once left the pages unable to swipe). Seen before anything else.
+                if (drag == null) return@pointerInput
+                awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    if (currentEvent.changes.count { it.pressed } == 1) {
+                        drag.holding = false
+                        if (drag.drag != null) drag.cancel()
+                    }
+                }
+            }
             .pointerInput(Unit) {
                 // Swipe up anywhere (also starting on an icon) opens the app list. Runs after the icons see
                 // the touch, so an icon that is already being dragged (its moves consumed) wins.
@@ -109,9 +122,13 @@ fun HomeScreen(
                     val tracker = VelocityTracker()
                     tracker.addPosition(down.uptimeMillis, down.position)
                     var total = 0f
+                    var totalX = 0f
                     while (true) {
                         val c = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
                         if (c.isConsumed) break
+                        // A sideways swipe (turning pages) is never a drawer swipe, even if it drifts upward.
+                        totalX += c.positionChange().x
+                        if (kotlin.math.abs(totalX) > viewConfiguration.touchSlop && kotlin.math.abs(totalX) > kotlin.math.abs(total)) break
                         if (!c.pressed) {
                             // Finger lifted before the distance threshold: open on a fast upward flick.
                             if (total < -flingGate && tracker.calculateVelocity().y < -flingVelocity) onOpenDrawer()
@@ -128,7 +145,15 @@ fun HomeScreen(
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = true)
                     val up = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) { waitForUpOrCancellation() }
-                    if (up == null && currentEvent.changes.any { it.id == down.id && it.pressed && !it.isConsumed }) onOpenSettings()
+                    if (up == null && currentEvent.changes.any { it.id == down.id && it.pressed && !it.isConsumed }) {
+                        onOpenSettings()
+                        // The rest of this touch belongs to the hold: moving the finger afterwards mustn't also
+                        // open the app drawer.
+                        do {
+                            val c = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                            c.consume()
+                        } while (c.pressed)
+                    }
                 }
             }
     ) {
