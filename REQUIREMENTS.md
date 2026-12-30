@@ -259,6 +259,20 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-29: **Widget stacks (François's review request) — built, not yet released.** Several widgets can share one
+  home slot and show one at a time. **Create:** drag one home-screen widget onto another (mirrors app folders).
+  **Switch:** horizontal swipe within the stack, with a dots indicator; the stack consumes the swipe, so home
+  pages still change by swiping elsewhere. Model in `HomeGrid.stacks` (all members share one `WidgetPlace`; move,
+  resize and remove act on the whole stack); `stackWidget`/`unstackWidget`/`moveWidgetTo`, stack-aware
+  `resizeWidget`/`removeWidget`, and compact/resized/serialize-parse round-trip. UI: a `HorizontalPager` per stack
+  in `GridPage` + dots; `placeOnHome` routes a widget dropped onto another to `stackWidget`; widget menu gains
+  "Remove from stack". Unit tests cover create/add-third/move/resize/remove/unstack/serialize/resize-grid. Verified
+  on the Pixel 4a: drag-to-create, swipe between members (home page unchanged), unstack, resize menu; crash:0.
+- 2026-12-29: **Review-reply follow-ups + support email.** Replied to all three Play reviews (fr/es/pt); the es reply
+  (Nixon) was updated once 0.19.10 shipped to say the hide-search-bar option is done. A support email (pt) asked for
+  a more minimalist home and lower RAM use — answered with the new hide-bar option, animations-off and
+  assistant-off (on-demand, separate process) tips. Backlog from it: a one-tap "Minimal home" preset and a "Lite
+  mode". Android vitals checked: v47/v48 at 0.00% crashes for 5+ days; ANR ~0.7–0.9% (device-specific); healthy.
 - 2026-12-29: **Release 0.19.10 (versionCode 50).** Ships the hide-home-search-bar option (below) on top of the
   0.19.9 bug fixes. Because 0.19.10 was submitted while 0.19.9 was still in review (so 0.19.9 never reaches
   production users), the 0.19.10 store/GitHub notes **combine** both: the three bug fixes *and* the new option,
