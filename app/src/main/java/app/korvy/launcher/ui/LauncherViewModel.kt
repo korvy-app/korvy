@@ -158,8 +158,11 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     fun moveWidget(id: Int, cell: Int) = updateGrid { g ->
         val rows = g.widgets[id]?.rows ?: return@updateGrid g
         val local = cell % g.pageSize
-        g.placeWidget(id, cell / g.pageSize, local / g.cols - (rows - 1) / 2, rows)
+        g.moveWidgetTo(id, cell / g.pageSize, local / g.cols - (rows - 1) / 2)
     }
+    /** Drop widget [moved] onto widget [onto] to stack them. */
+    fun stackWidget(moved: Int, onto: Int) = updateGrid { it.stackWidget(moved, onto) }
+    fun unstackWidget(id: Int) = updateGrid { it.unstackWidget(id) }
     fun resizeWidget(id: Int, rows: Int) = updateGrid { it.resizeWidget(id, rows) }
 
     /** Keeps the grid's widgets in step with the widgets Android hosts for us (added, removed, uninstalled). */

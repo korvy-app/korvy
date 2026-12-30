@@ -19,6 +19,12 @@ data class HomeGrid(
     val pages: Int = 1,
     /** Widgets by Android widget id. The cells they cover can't hold apps. */
     val widgets: Map<Int, WidgetPlace> = emptyMap(),
+    /**
+     * Widget stacks: groups of widget ids that share one slot and are shown one at a time (the user swipes
+     * between them). Each id is in at most one stack, a stack always has at least two members, and every member
+     * shares the same [WidgetPlace].
+     */
+    val stacks: List<List<Int>> = emptyList(),
 ) {
     val pageSize get() = cols * rows
     /** All cells on all pages. */
@@ -32,6 +38,42 @@ data class HomeGrid(
         return widgets.entries.firstOrNull { (_, w) -> w.page == p && r in w.row until w.row + w.rows }?.key
     }
     private fun blocked(cell: Int) = widgetAt(cell) != null
+
+    /** The stack (two or more ids) that holds widget [id], or null if it's a lone widget. */
+    fun stackOf(id: Int): List<Int>? = stacks.firstOrNull { id in it }
+    /** All widget ids sharing [id]'s slot, including [id]: its stack, or just [id] when it stands alone. */
+    fun stackMembers(id: Int): List<Int> = stackOf(id) ?: listOf(id)
+    /** [stacks] with [id] removed; a stack left with a single widget dissolves (that widget stays put). */
+    private fun stacksWithout(id: Int): List<List<Int>> = stacks.map { it - id }.filter { it.size >= 2 }
+
+    /**
+     * Stacks widget [moved] onto widget [onto]: [moved] leaves any stack it was in, joins [onto]'s stack
+     * (a new one forms if [onto] stood alone) and takes [onto]'s slot. No-op unless both are placed widgets.
+     */
+    fun stackWidget(moved: Int, onto: Int): HomeGrid {
+        if (moved == onto || moved !in widgets) return this
+        val place = widgets[onto] ?: return this
+        val base = stacksWithout(moved)
+        val ontoStack = base.firstOrNull { onto in it }
+        val next = if (ontoStack != null) base.map { if (it === ontoStack) it + moved else it }
+                   else base + listOf(listOf(onto, moved))
+        return copy(widgets = widgets + (moved to place), stacks = next)
+    }
+
+    /** Takes widget [id] out of its stack and re-places it as a lone widget (first free rows, new page if needed). */
+    fun unstackWidget(id: Int): HomeGrid {
+        val rows = widgets[id]?.rows ?: return this
+        if (stackOf(id) == null) return this
+        return copy(widgets = widgets - id, stacks = stacksWithout(id)).addWidget(id, rows)
+    }
+
+    /** Places widget [id] at [page],[row],[rows], moving the rest of its stack to the same new slot. */
+    private fun placeStackLead(id: Int, page: Int, row: Int, rows: Int): HomeGrid {
+        val mates = stackMembers(id) - id
+        val placed = copy(widgets = widgets - mates.toSet()).placeWidget(id, page, row, rows)
+        val np = placed.widgets[id] ?: return this
+        return placed.copy(widgets = placed.widgets + mates.associateWith { np })
+    }
 
     /** The cell holding [key] directly (an app or "folder:<id>"), not counting apps inside folders. */
     fun cellOf(key: String): Int? = cells.entries.firstOrNull { it.value == key }?.key
@@ -195,10 +237,17 @@ data class HomeGrid(
      */
     fun resized(newCols: Int, newRows: Int): HomeGrid {
         if (newCols == cols && newRows == rows) return this
-        var g = HomeGrid(newCols, newRows, emptyMap(), folders, pages)
-        for ((id, w) in widgets.entries.sortedBy { it.value.page * 100 + it.value.row }) {
+        var g = HomeGrid(newCols, newRows, folders = folders, pages = pages, stacks = stacks)
+        // Place one widget per slot (a stack's first member stands in for the group), then sync the rest below.
+        val leads = widgets.keys.filter { id -> stackOf(id).let { it == null || it.first() == id } }
+        for ((id, w) in widgets.entries.filter { it.key in leads }.sortedBy { it.value.page * 100 + it.value.row }) {
             val placed = g.placeWidget(id, w.page, w.row.coerceAtMost(newRows - 1), w.rows.coerceAtMost(newRows))
             g = if (placed.widgets.containsKey(id)) placed else g.addWidget(id, w.rows.coerceAtMost(newRows))
+        }
+        // Every stack member shares its lead's new slot.
+        for (st in g.stacks) {
+            val p = st.firstOrNull { g.widgets.containsKey(it) }?.let { g.widgets[it] } ?: continue
+            g = g.copy(widgets = g.widgets + st.associateWith { p })
         }
         val ordered = cells.entries.sortedBy { it.key }.map { (c, key) -> Triple(c / pageSize, c % pageSize / cols, c % cols) to key }
         val later = ArrayList<Pair<Int, String>>() // (preferred cell, key)
@@ -246,10 +295,14 @@ data class HomeGrid(
         return addWidget(id, h)
     }
 
-    fun removeWidget(id: Int): HomeGrid = copy(widgets = widgets - id)
+    fun removeWidget(id: Int): HomeGrid = copy(widgets = widgets - id, stacks = stacksWithout(id))
 
-    /** Widget [id] resized to [rows] rows, staying where it is (moved up if needed). */
-    fun resizeWidget(id: Int, rows: Int): HomeGrid = widgets[id]?.let { placeWidget(id, it.page, it.row, rows) } ?: this
+    /** Widget [id] (and the rest of its stack) resized to [rows] rows, staying where it is (moved up if needed). */
+    fun resizeWidget(id: Int, rows: Int): HomeGrid = widgets[id]?.let { placeStackLead(id, it.page, it.row, rows) } ?: this
+
+    /** Moves widget [id] (and its whole stack) so its top row is at [row] on [page]. */
+    fun moveWidgetTo(id: Int, page: Int, row: Int): HomeGrid =
+        widgets[id]?.let { placeStackLead(id, page, row, it.rows) } ?: this
 
     /** Cell (in-page index, 0 until [pageSize]) under a point in one page's coordinates, or null outside it. */
     fun cellAt(x: Float, y: Float, width: Float, height: Float): Int? {
@@ -276,6 +329,7 @@ data class HomeGrid(
         cells.toSortedMap().forEach { (c, k) -> append('|').append(c).append('=').append(k) }
         folders.toSortedMap().forEach { (id, f) -> append("|@").append(id).append('=').append((listOf(f.name) + f.keys).joinToString(SEP)) }
         widgets.toSortedMap().forEach { (id, w) -> append("|#").append(id).append('=').append(w.page).append('.').append(w.row).append('.').append(w.rows) }
+        stacks.forEach { st -> append("|*").append(st.joinToString(".")) }
     }
 
     private fun newFolderId(g: HomeGrid): String = generateSequence(1) { it + 1 }.map { "f$it" }.first { it !in g.folders }
@@ -298,7 +352,10 @@ data class HomeGrid(
                 val n = p.substring(i + 1).split('.').mapNotNull { it.toIntOrNull() }
                 if (n.size == 3) id to WidgetPlace(n[0], n[1], n[2]) else null
             }.toMap()
-            val cells = parts.drop(1).filterNot { it.startsWith("@") || it.startsWith("#") }.mapNotNull { p ->
+            val stacks = parts.drop(1).filter { it.startsWith("*") }.mapNotNull { p ->
+                p.drop(1).split('.').mapNotNull { it.toIntOrNull() }.takeIf { it.size >= 2 }
+            }
+            val cells = parts.drop(1).filterNot { it.startsWith("@") || it.startsWith("#") || it.startsWith("*") }.mapNotNull { p ->
                 val i = p.indexOf('='); if (i <= 0) null else p.substring(0, i).toIntOrNull()?.let { it to p.substring(i + 1) }
             }.toMap()
             val folders = parts.drop(1).filter { it.startsWith("@") }.mapNotNull { p ->
@@ -306,8 +363,13 @@ data class HomeGrid(
                 val items = p.substring(i + 1).split(SEP)
                 p.substring(1, i) to Folder(items.first(), items.drop(1).filter { it.isNotEmpty() })
             }.toMap()
-            return HomeGrid(cols, rows, cells.filterKeys { it in 0 until cols * rows * pages }, folders, pages,
-                widgets.filterValues { it.page in 0 until pages && it.rows in 1..rows && it.row in 0..rows - it.rows })
+            val okWidgets = widgets.filterValues { it.page in 0 until pages && it.rows in 1..rows && it.row in 0..rows - it.rows }.toMutableMap()
+            // Keep only stack members that are real widgets, each id in one stack, every stack with >= 2 left.
+            val seen = HashSet<Int>()
+            val okStacks = stacks.map { st -> st.filter { it in okWidgets && seen.add(it) } }.filter { it.size >= 2 }
+            // All members of a stack share the first member's slot.
+            for (st in okStacks) { val p = okWidgets.getValue(st.first()); for (m in st) okWidgets[m] = p }
+            return HomeGrid(cols, rows, cells.filterKeys { it in 0 until cols * rows * pages }, folders, pages, okWidgets, okStacks)
         }
     }
 }

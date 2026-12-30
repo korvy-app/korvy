@@ -83,6 +83,55 @@ class HomeWidgetsTest {
         assertEquals(WidgetPlace(0, 0, 2), oor.widgets[9]) // fell back to the first free rows
     }
 
+    @Test fun droppingAWidgetOnAnotherStacksThem() {
+        val w = g.placeWidget(1, 0, 0, 2).placeWidget(2, 0, 3, 2)
+        val s = w.stackWidget(moved = 2, onto = 1)                     // drop widget 2 on widget 1
+        assertEquals(listOf(listOf(1, 2)), s.stacks)
+        assertEquals(WidgetPlace(0, 0, 2), s.widgets[1])              // widget 1 unmoved
+        assertEquals(WidgetPlace(0, 0, 2), s.widgets[2])              // widget 2 shares the slot
+        assertEquals(listOf(1, 2), s.stackMembers(1))
+        assertTrue(s.widgetAt(12) == null)                            // widget 2's old rows (row 3) are free again
+    }
+
+    @Test fun addingAThirdToAStackAndStackMovesAsAUnit() {
+        var s = g.placeWidget(1, 0, 0, 2).placeWidget(2, 0, 3, 2).stackWidget(2, 1)
+        s = s.placeWidget(3, 0, 3, 1).stackWidget(3, 1)              // add a third widget to the stack
+        assertEquals(listOf(listOf(1, 2, 3)), s.stacks)
+        val moved = s.moveWidgetTo(2, page = 0, row = 3)             // move via a member
+        for (id in listOf(1, 2, 3)) assertEquals("member $id", WidgetPlace(0, 3, 2), moved.widgets[id])
+    }
+
+    @Test fun resizingAStackResizesEveryMember() {
+        val s = g.placeWidget(1, 0, 0, 1).placeWidget(2, 0, 2, 1).stackWidget(2, 1).resizeWidget(1, 3)
+        assertEquals(WidgetPlace(0, 0, 3), s.widgets[1])
+        assertEquals(WidgetPlace(0, 0, 3), s.widgets[2])
+    }
+
+    @Test fun removingAStackMemberDissolvesAPairToALoneWidget() {
+        val s = g.placeWidget(1, 0, 0, 2).placeWidget(2, 0, 3, 2).stackWidget(2, 1)
+        val gone = s.removeWidget(2)
+        assertTrue(gone.stacks.isEmpty())                            // pair with one left is no longer a stack
+        assertNull(gone.widgets[2])
+        assertEquals(WidgetPlace(0, 0, 2), gone.widgets[1])          // widget 1 stays put
+    }
+
+    @Test fun unstackingMovesTheWidgetToItsOwnSlot() {
+        val s = g.placeWidget(1, 0, 0, 2).placeWidget(2, 0, 3, 2).stackWidget(2, 1)
+        val out = s.unstackWidget(2)
+        assertTrue(out.stacks.isEmpty())
+        assertEquals(WidgetPlace(0, 0, 2), out.widgets[1])           // lead unchanged
+        val b = out.widgets[2]!!
+        assertTrue("widget 2 should not overlap widget 1: $b", b.page != 0 || b.row >= 2)
+    }
+
+    @Test fun stacksSurviveSerializationAndResize() {
+        val s = g.place("a", 19).placeWidget(1, 0, 0, 2).placeWidget(2, 0, 3, 1).stackWidget(2, 1)
+        assertEquals(s, HomeGrid.parse(s.serialize()))              // round-trips
+        val r = s.resized(5, 6)                                     // grid resize keeps the stack together
+        assertEquals(r.widgets[1], r.widgets[2])
+        assertEquals(listOf(listOf(1, 2)), r.stacks)
+    }
+
     @Test fun resizingOverAnotherWidgetPushesItOutInsteadOfOverlapping() {
         val w = g.placeWidget(1, 0, 0, 1).placeWidget(2, 0, 1, 1) // widget 1 at row 0, widget 2 at row 1
         val grown = w.resizeWidget(1, 2)                           // widget 1 grows down into widget 2's row
