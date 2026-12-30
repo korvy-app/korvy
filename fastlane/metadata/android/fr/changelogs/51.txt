@@ -1,0 +1,6 @@
+- Nouveau : piles de widgets. Déposez un widget sur un autre pour les empiler, balayez sur le côté pour changer. Appui long pour le retirer.
+- Nouveau : masquez la barre de recherche de l'accueil (Paramètres → Écran d'accueil).
+- Balayer vers le haut pour le tiroir d'apps réagit à un geste rapide.
+- Les pages en plus sont plus faciles à atteindre ; les nouveaux widgets vont sur la page affichée.
+- Redimensionner un widget ne masque plus son voisin.
+Merci pour vos suggestions dans les avis !

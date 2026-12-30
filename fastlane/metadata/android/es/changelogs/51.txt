@@ -1,0 +1,6 @@
+- Nuevo: pilas de widgets. Suelta un widget sobre otro para apilarlos y desliza de lado para cambiar. Mantén pulsado para sacarlo.
+- Nuevo: puedes ocultar la barra de búsqueda del inicio (Ajustes → Pantalla de inicio).
+- Deslizar hacia arriba para el cajón de apps ahora responde a un gesto rápido.
+- Las páginas extra son más fáciles de alcanzar y los widgets nuevos van a la página que ves.
+- Cambiar el tamaño de un widget ya no oculta el de al lado.
+¡Gracias por sus sugerencias en las reseñas!

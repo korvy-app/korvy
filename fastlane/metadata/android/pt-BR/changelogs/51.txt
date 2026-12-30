@@ -1,0 +1,6 @@
+- Novo: pilhas de widgets. Solte um widget sobre outro para empilhar e deslize para o lado para trocar. Toque e segure para tirá-lo.
+- Novo: oculte a barra de pesquisa da tela inicial (Configurações → Tela inicial).
+- Deslizar para cima para a gaveta de apps agora responde a um gesto rápido.
+- As páginas extras ficaram mais fáceis de alcançar; novos widgets vão para a página que você vê.
+- Redimensionar um widget não esconde mais o do lado.
+Obrigado pelas sugestões nas avaliações!

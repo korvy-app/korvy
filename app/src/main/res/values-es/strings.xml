@@ -601,4 +601,7 @@
     <string name="grid_match_drawer_detail">La lista de apps usa las columnas de la pantalla de inicio para que coincidan.</string>
     <string name="advanced_for">Para %1$s (cada modelo guarda los suyos)</string>
     <string name="advanced_no_model">Primero elige un modelo descargado</string>
+    <string name="home_search_bar">Barra de búsqueda en la pantalla de inicio</string>
+    <string name="home_search_bar_desc">Muestra la barra de búsqueda (y el botón del asistente) abajo en la pantalla de inicio. Si está desactivada, desliza hacia arriba al cajón de apps para buscar y mantén pulsada la pantalla de inicio para abrir Ajustes.</string>
+    <string name="remove_from_stack">Sacar de la pila</string>
 </resources>

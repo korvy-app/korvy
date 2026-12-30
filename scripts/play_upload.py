@@ -6,9 +6,10 @@ Runs in the venv at ~/.local/share/play-venv (google-auth, requests); use script
 
   play_upload.py check                          # can the key reach the app? lists tracks
   play_upload.py upload AAB --track TRACK --notes FILE [--draft]
+  play_upload.py upload AAB --track TRACK --notes-dir fastlane/metadata/android --code 51   # notes in every language
   play_upload.py listing [--text docs/play/listing.md] [--images fastlane/metadata/android/en-US/images]
 
-TRACK: internal, alpha (closed testing), beta (open testing), production, or a custom closed track name.
+TRACK: one or more, comma-separated (e.g. internal,alpha,production): internal, alpha (closed testing), beta (open testing), production, or a custom closed track name.
 --draft leaves the release as a draft to review and roll out in Play Console.
 """
 import argparse, os, sys
@@ -53,10 +54,31 @@ def check(s):
     print("Key works: the service account can read the app.")
 
 
-def upload(s, aab, track, notes_file, draft):
-    notes = open(notes_file).read().strip()
-    if len(notes) > 500:
-        sys.exit(f"Release notes are {len(notes)} characters; Play allows 500.")
+# fastlane changelog folder -> the Play listing languages that use it
+NOTES_LANGS = {"en-US": ["en-US"], "es": ["es-419", "es-US", "es-ES"], "fr": ["fr-FR", "fr-CA"],
+               "de": ["de-DE"], "pt-BR": ["pt-BR"]}
+
+
+def release_notes(notes_file, notes_dir, code):
+    """[{language, text}] from one English file, or from fastlane/metadata/android/<lang>/changelogs/<code>.txt."""
+    if notes_dir:
+        out = []
+        for folder, langs in NOTES_LANGS.items():
+            path = os.path.join(notes_dir, folder, "changelogs", f"{code}.txt")
+            if not os.path.exists(path):
+                sys.exit(f"Missing release notes: {path}")
+            out += [{"language": lg, "text": open(path).read().strip()} for lg in langs]
+    else:
+        out = [{"language": "en-US", "text": open(notes_file).read().strip()}]
+    for n in out:
+        if len(n["text"]) > 500:
+            sys.exit(f"Release notes ({n['language']}) are {len(n['text'])} characters; Play allows 500.")
+    return out
+
+
+def upload(s, aab, track, notes_file, draft, notes_dir=None, code_hint=None):
+    if code_hint is not None:
+        release_notes(notes_file, notes_dir, code_hint)  # fail before the slow upload
     edit = ok(s.post(f"{API}/edits"))["id"]
     try:
         print(f"Uploading {os.path.basename(aab)} ({os.path.getsize(aab) // 1_000_000} MB)…")
@@ -66,8 +88,9 @@ def upload(s, aab, track, notes_file, draft):
         code = bundle["versionCode"]
         print(f"Uploaded version code {code}")
         release = {"versionCodes": [str(code)], "status": "draft" if draft else "completed",
-                   "releaseNotes": [{"language": "en-US", "text": notes}]}
-        ok(s.put(f"{API}/edits/{edit}/tracks/{track}", json={"track": track, "releases": [release]}))
+                   "releaseNotes": release_notes(notes_file, notes_dir, code)}
+        for t in track.split(","):
+            ok(s.put(f"{API}/edits/{edit}/tracks/{t}", json={"track": t, "releases": [release]}))
         ok(s.post(f"{API}/edits/{edit}:commit"))
         edit = None
         print(f"Committed to '{track}' as {'a draft' if draft else 'a release (sent for review)'}.")
@@ -129,7 +152,10 @@ def main():
     u = sub.add_parser("upload")
     u.add_argument("aab")
     u.add_argument("--track", required=True)
-    u.add_argument("--notes", required=True)
+    g = u.add_mutually_exclusive_group(required=True)
+    g.add_argument("--notes", help="one English release-notes file")
+    g.add_argument("--notes-dir", help="fastlane/metadata/android: <lang>/changelogs/<versionCode>.txt per language")
+    u.add_argument("--code", type=int, help="expected version code, to check --notes-dir before uploading")
     u.add_argument("--draft", action="store_true")
     l = sub.add_parser("listing")
     l.add_argument("--text", default="docs/play/listing.md")
@@ -143,7 +169,7 @@ def main():
     elif a.cmd == "listing":
         listing(s, a.text, a.images, tuple(a.lang.split(",")), images=not a.no_images)
     else:
-        upload(s, a.aab, a.track, a.notes, a.draft)
+        upload(s, a.aab, a.track, a.notes, a.draft, a.notes_dir, a.code)
 
 
 if __name__ == "__main__":

@@ -259,6 +259,13 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-29: **Release 0.19.11 (versionCode 51): widget stacks**, to all 3 Play tracks at 100% + GitHub FOSS. As the
+  owner asked, the notes list every recent change (widget stacks, hide-search-bar option, drawer flick, reachable
+  home pages, widget-resize fix), in all five languages (`fastlane/metadata/android/*/changelogs/51.txt`); 0.19.10's
+  Play notes had gone out in English only. `play_upload.py upload` now takes `--notes-dir` (per-language notes from
+  the fastlane changelogs, mapped to all 8 Play listing languages) and a comma-separated `--track`
+  (internal,alpha,production in one edit). The three new strings (home_search_bar, its description, remove_from_stack)
+  are now translated (de/es/fr/pt-BR). Release APK launch-checked on the Pixel 4a (597 ms, crash:0).
 - 2026-12-29: **Widget stacks (François's review request) — built, not yet released.** Several widgets can share one
   home slot and show one at a time. **Create:** drag one home-screen widget onto another (mirrors app folders).
   **Switch:** horizontal swipe within the stack, with a dots indicator; the stack consumes the swipe, so home

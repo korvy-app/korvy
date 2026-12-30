@@ -601,4 +601,7 @@
     <string name="grid_match_drawer_detail">La liste des applis utilise les colonnes de l\'écran d\'accueil, pour qu\'elles s\'alignent.</string>
     <string name="advanced_for">Pour %1$s (chaque modèle garde les siens)</string>
     <string name="advanced_no_model">Choisissez d\'abord un modèle téléchargé</string>
+    <string name="home_search_bar">Barre de recherche sur l\'écran d\'accueil</string>
+    <string name="home_search_bar_desc">Affiche la barre de recherche (et le bouton de l\'assistant) en bas de l\'écran d\'accueil. Désactivée : balayez vers le haut jusqu\'au tiroir d\'apps pour chercher, et appuyez longuement sur l\'écran d\'accueil pour ouvrir les Paramètres.</string>
+    <string name="remove_from_stack">Retirer de la pile</string>
 </resources>

@@ -1,0 +1,6 @@
+- Neu: Widget-Stapel. Zieh ein Widget auf ein anderes und wische seitlich zum Wechseln. Gedrückt halten, um es herauszunehmen.
+- Neu: Suchleiste auf dem Startbildschirm ausblendbar (Einstellungen → Startbildschirm).
+- Nach oben wischen für die App-Übersicht reagiert auf schnelles Wischen.
+- Weitere Seiten sind leichter erreichbar; neue Widgets landen auf der angezeigten Seite.
+- Widgetgröße ändern blendet das Nachbar-Widget nicht mehr aus.
+Danke für eure Vorschläge in den Bewertungen!

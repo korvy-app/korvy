@@ -601,4 +601,7 @@
     <string name="grid_match_drawer_detail">A lista de apps usa as colunas da tela inicial, para as duas ficarem alinhadas.</string>
     <string name="advanced_for">Para %1$s (cada modelo guarda os seus)</string>
     <string name="advanced_no_model">Escolha primeiro um modelo baixado</string>
+    <string name="home_search_bar">Barra de pesquisa na tela inicial</string>
+    <string name="home_search_bar_desc">Mostra a barra de pesquisa (e o botão do assistente) na parte de baixo da tela inicial. Desativada: deslize para cima até a gaveta de apps para pesquisar e toque e segure a tela inicial para abrir as Configurações.</string>
+    <string name="remove_from_stack">Remover da pilha</string>
 </resources>

@@ -601,4 +601,7 @@
     <string name="grid_match_drawer_detail">Die App-Liste verwendet die Spalten des Startbildschirms, damit beide übereinstimmen.</string>
     <string name="advanced_for">Für %1$s (jedes Modell behält seine eigenen)</string>
     <string name="advanced_no_model">Wähle zuerst ein heruntergeladenes Modell</string>
+    <string name="home_search_bar">Suchleiste auf dem Startbildschirm</string>
+    <string name="home_search_bar_desc">Zeigt die Suchleiste (und die Assistent-Taste) unten auf dem Startbildschirm. Wenn aus: zum Suchen nach oben in die App-Übersicht wischen, und den Startbildschirm gedrückt halten, um die Einstellungen zu öffnen.</string>
+    <string name="remove_from_stack">Aus dem Stapel nehmen</string>
 </resources>

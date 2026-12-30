@@ -1,0 +1,6 @@
+- New: widget stacks. Drop a widget onto another to stack them, then swipe sideways to switch. Hold a widget to remove it from the stack.
+- New: you can hide the search bar on the home screen (Settings → Home screen).
+- Swiping up for the app drawer now responds to a quick flick.
+- Extra home pages are easier to reach, and new widgets land on the page you're viewing.
+- Resizing a widget no longer hides the widget next to it.
+Thanks to everyone who suggested these in reviews!
