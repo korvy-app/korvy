@@ -145,7 +145,12 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { la.settings.setHomeGrid(f(homeGridStored.value).compact()) } // empty pages close
     }
     fun placeOnHome(app: AppEntry, target: Int, from: Int?, combine: Boolean = false) {
-        widgetId(app)?.let { moveWidget(it, target); return }
+        widgetId(app)?.let { moved ->
+            // Dropped onto another widget → stack them; otherwise just move.
+            val onto = homeGridStored.value.widgetAt(target)
+            if (onto != null && onto != moved) updateGrid { it.stackWidget(moved, onto) } else moveWidget(moved, target)
+            return
+        }
         updateGrid { it.place(app.key, target, from, combine) }
     }
 

@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
@@ -323,8 +324,37 @@ private fun GridPage(
         val cw = maxWidth / grid.cols
         val ch = maxHeight / grid.rows
         val fullWidth = maxWidth
-        for ((id, w) in grid.widgets) if (w.page == page) key("widget$id") {
-            Box(Modifier.offset(y = ch * w.row)) { widget(id, page * grid.pageSize + w.row * grid.cols, w.rows, fullWidth, ch * w.rows) }
+        for ((id, w) in grid.widgets) {
+            if (w.page != page) continue
+            val stack = grid.stackOf(id)
+            if (stack != null && stack.first() != id) continue   // a stack is drawn once, by its first member
+            val cell = page * grid.pageSize + w.row * grid.cols
+            key("widget$id") {
+                Box(Modifier.offset(y = ch * w.row)) {
+                    if (stack == null) {
+                        widget(id, cell, w.rows, fullWidth, ch * w.rows)
+                    } else {
+                        val st = androidx.compose.foundation.pager.rememberPagerState { stack.size }
+                        androidx.compose.foundation.pager.HorizontalPager(
+                            state = st,
+                            userScrollEnabled = drag.drag == null && !drag.holding,
+                            modifier = Modifier.width(fullWidth).height(ch * w.rows),
+                        ) { i -> widget(stack[i], cell, w.rows, fullWidth, ch * w.rows) }
+                        Row(
+                            Modifier.align(Alignment.BottomCenter).padding(bottom = 7.dp)
+                                .clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.28f))
+                                .padding(horizontal = 7.dp, vertical = 4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(5.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            for (i in stack.indices) Box(
+                                Modifier.size(6.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                                    .background(Color.White.copy(alpha = if (i == st.currentPage) 0.95f else 0.45f))
+                            )
+                        }
+                    }
+                }
+            }
         }
         for (local in 0 until grid.pageSize) {
             val cell = page * grid.pageSize + local

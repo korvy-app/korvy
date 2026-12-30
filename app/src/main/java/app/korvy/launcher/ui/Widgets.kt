@@ -42,6 +42,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -83,6 +84,8 @@ fun HomeWidget(vm: LauncherViewModel, id: Int, cell: Int, rows: Int, width: andr
     }
     val dragging = drag.drag?.app?.key == entry.key
     val currentCell by androidx.compose.runtime.rememberUpdatedState(cell)
+    val grid by vm.homeGrid.collectAsState()
+    val stacked = grid.stackOf(id) != null
     Box(modifier.size(width, height).padding(4.dp).graphicsLayer { alpha = if (dragging) 0.25f else 1f }.testTag("home_widget")) {
         AndroidView(
             factory = { ctx ->
@@ -107,6 +110,7 @@ fun HomeWidget(vm: LauncherViewModel, id: Int, cell: Int, rows: Int, width: andr
                 if (i + 1 != rows) DropdownMenuItem(text = { Text(text) }, onClick = { menu = false; vm.resizeWidget(id, i + 1) })
             }
             DropdownMenuItem(text = { Text(stringResource(R.string.add_another_widget)) }, onClick = { menu = false; vm.open(Screen.WIDGETS) })
+            if (stacked) DropdownMenuItem(text = { Text(stringResource(R.string.remove_from_stack)) }, onClick = { menu = false; vm.unstackWidget(id) }, modifier = Modifier.testTag("widget_unstack"))
             DropdownMenuItem(text = { Text(stringResource(R.string.remove)) }, onClick = { menu = false; store.remove(id) }, modifier = Modifier.testTag("widget_remove"))
         }
     }

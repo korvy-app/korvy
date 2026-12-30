@@ -194,6 +194,7 @@
     <string name="move_up">Move up</string>
     <string name="move_down">Move down</string>
     <string name="add_another_widget">Add another widget</string>
+    <string name="remove_from_stack">Remove from stack</string>
     <string name="remove">Remove</string>
     <string name="search_widgets">Search widgets</string>
     <string name="loading">Loading…</string>
