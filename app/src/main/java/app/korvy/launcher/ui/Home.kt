@@ -180,8 +180,7 @@ fun HomeScreen(
                         Modifier
                             .weight(1f)
                             .height(52.dp)
-                            .clip(RoundedCornerShape(26.dp))
-                            .background(Color.White.copy(alpha = 0.16f))
+                            .panel(RoundedCornerShape(26.dp), Color.White.copy(alpha = 0.16f))
                             .clickable(onClick = onOpenSearch)
                             .padding(horizontal = 18.dp)
                             .testTag("search_bar"),
@@ -237,8 +236,7 @@ private fun HomePrompt(onSet: () -> Unit, onDismiss: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .padding(bottom = 16.dp)
-            .clip(RoundedCornerShape(20.dp))
-            .background(Color.Black.copy(alpha = 0.45f))
+            .panel(RoundedCornerShape(20.dp), Color.Black.copy(alpha = 0.45f), glassTint = Color(0xFF9EB4C8))
             .padding(16.dp)
             .testTag("home_prompt"),
     ) {

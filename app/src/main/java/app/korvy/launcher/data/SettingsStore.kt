@@ -45,6 +45,9 @@ data class Settings(
     /** Show the search bar (and the assistant button) at the bottom of the home screen. Off hides them;
      *  search still lives in the app drawer, Settings is still reachable by long-pressing the home screen. */
     val homeSearchBar: Boolean = true,
+    /** Liquid glass style: see-through frosted panels with a bright edge, and the background blurred behind the
+     *  app drawer and open folders (Android 12+, not on low-end phones). */
+    val glass: Boolean = false,
     val revealHiddenByName: Boolean = true,
     val slideshow: Boolean = false,
     val slideshowMinutes: Int = 15,
@@ -116,6 +119,7 @@ class SettingsStore(private val context: Context) {
         val suggestions = booleanPreferencesKey("suggestions")
         val smartSearch = booleanPreferencesKey("smart_search")
         val homeSearchBar = booleanPreferencesKey("home_search_bar")
+        val glass = booleanPreferencesKey("glass")
         val gridCols = androidx.datastore.preferences.core.intPreferencesKey("grid_cols")
         val gridRows = androidx.datastore.preferences.core.intPreferencesKey("grid_rows")
         val drawerMatchesHome = booleanPreferencesKey("drawer_matches_home")
@@ -166,6 +170,7 @@ class SettingsStore(private val context: Context) {
             suggestions = p[K.suggestions] ?: true,
             smartSearch = p[K.smartSearch] ?: true,
             homeSearchBar = p[K.homeSearchBar] ?: true,
+            glass = p[K.glass] ?: false,
             gridCols = p[K.gridCols] ?: 0,
             gridRows = p[K.gridRows] ?: 0,
             drawerMatchesHome = p[K.drawerMatchesHome] ?: false,
@@ -225,6 +230,7 @@ class SettingsStore(private val context: Context) {
     suspend fun setSuggestions(v: Boolean) = set { it[K.suggestions] = v }
     suspend fun setSmartSearch(v: Boolean) = set { it[K.smartSearch] = v }
     suspend fun setHomeSearchBar(v: Boolean) = set { it[K.homeSearchBar] = v }
+    suspend fun setGlass(v: Boolean) = set { it[K.glass] = v }
     suspend fun setGridSize(cols: Int, rows: Int) = set { it[K.gridCols] = cols; it[K.gridRows] = rows }
     suspend fun setDrawerMatchesHome(v: Boolean) = set { it[K.drawerMatchesHome] = v }
     suspend fun setRevealHiddenByName(v: Boolean) = set { it[K.reveal] = v }

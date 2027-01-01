@@ -604,4 +604,7 @@
     <string name="home_search_bar">Barre de recherche sur l\'écran d\'accueil</string>
     <string name="home_search_bar_desc">Affiche la barre de recherche (et le bouton de l\'assistant) en bas de l\'écran d\'accueil. Désactivée : balayez vers le haut jusqu\'au tiroir d\'apps pour chercher, et appuyez longuement sur l\'écran d\'accueil pour ouvrir les Paramètres.</string>
     <string name="remove_from_stack">Retirer de la pile</string>
+    <string name="glass_style">Verre liquide</string>
+    <string name="glass_style_desc">Panneaux translucides dépolis avec un bord lumineux. Le fond est flouté derrière le tiroir d\'applications et les dossiers ouverts (Android 12 ou plus récent).</string>
+    <string name="glass_style_desc_low">Panneaux translucides dépolis avec un bord lumineux. Le flou du fond est désactivé sur ce téléphone pour rester rapide.</string>
 </resources>

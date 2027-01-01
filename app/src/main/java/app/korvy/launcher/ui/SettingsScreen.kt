@@ -121,6 +121,11 @@ fun SettingsScreen(
                     if (tier == Tier.LOW) stringResource(R.string.animations_default_low) else stringResource(R.string.animations_default_on),
                     animationsOn, "toggle_animations",
                 ) { vm.setAnimations(it) }
+                Toggle(
+                    stringResource(R.string.glass_style),
+                    stringResource(if (tier == Tier.LOW) R.string.glass_style_desc_low else R.string.glass_style_desc),
+                    s.glass, "toggle_glass",
+                ) { vm.setGlass(it) }
                 Text(stringResource(R.string.background), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(start = 20.dp, top = 12.dp))
                 Note(when { backgrounds.isEmpty() -> stringResource(R.string.bg_wallpaper); backgrounds.size == 1 -> stringResource(R.string.bg_pictures_one); else -> stringResource(R.string.bg_pictures_many, backgrounds.size) } +
                     if (backgrounds.isNotEmpty()) " " + stringResource(R.string.bg_tap_to_remove) else "")

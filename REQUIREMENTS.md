@@ -259,6 +259,16 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2026-12-31: **Liquid glass style** (Settings → Look and feel → Liquid glass, off by default; asked for by a user by
+  email). Panels become see-through frosted glass with a bright rim (`Modifier.panel` / `Glass` in ui/Theme.kt): the
+  home search bar, the set-as-home card, folder icons, the open-folder panel and the drawer's search field. Behind the
+  app drawer and open folders the background blurs: the system wallpaper through Android 12's cross-window blur
+  (ui/Backdrop.kt, `Window.setBackgroundBlurRadius`, follows the system's blur on/off switch), our own background
+  pictures with a RenderEffect blur, and the home screen itself behind an open folder. Not on low-end phones
+  (performance rules: no heavy blur), and where there is no blur the drawer and folder keep darker, solid fills so
+  text stays readable. Checked on the Pixel 4a (Android 13, which has no cross-window blur): picture blur, folder
+  over blurred home, the no-blur fallback; unit tests pass, no crashes. The wallpaper blur still needs a check on a
+  phone that supports it (Pixel 9 Pro).
 - 2026-12-30: **Release 0.19.12 (versionCode 52)**: the pager-freeze / drawer-on-sideways-swipe fix (below), to all 3
   Play tracks at 100% + GitHub FOSS. Notes in five languages repeat the recent changes (stacks, hide search bar,
   drawer flick, reachable pages, resize fix) with the new fix first. Release APK launch-checked on the 4a (474 ms, crash:0).

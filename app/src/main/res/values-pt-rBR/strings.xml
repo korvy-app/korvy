@@ -604,4 +604,7 @@
     <string name="home_search_bar">Barra de pesquisa na tela inicial</string>
     <string name="home_search_bar_desc">Mostra a barra de pesquisa (e o botão do assistente) na parte de baixo da tela inicial. Desativada: deslize para cima até a gaveta de apps para pesquisar e toque e segure a tela inicial para abrir as Configurações.</string>
     <string name="remove_from_stack">Remover da pilha</string>
+    <string name="glass_style">Vidro líquido</string>
+    <string name="glass_style_desc">Painéis translúcidos foscos com borda brilhante. O fundo fica desfocado atrás da gaveta de apps e das pastas abertas (Android 12 ou mais recente).</string>
+    <string name="glass_style_desc_low">Painéis translúcidos foscos com borda brilhante. O desfoque do fundo fica desligado neste celular para continuar rápido.</string>
 </resources>

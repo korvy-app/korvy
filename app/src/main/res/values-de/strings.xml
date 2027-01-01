@@ -604,4 +604,7 @@
     <string name="home_search_bar">Suchleiste auf dem Startbildschirm</string>
     <string name="home_search_bar_desc">Zeigt die Suchleiste (und die Assistent-Taste) unten auf dem Startbildschirm. Wenn aus: zum Suchen nach oben in die App-Übersicht wischen, und den Startbildschirm gedrückt halten, um die Einstellungen zu öffnen.</string>
     <string name="remove_from_stack">Aus dem Stapel nehmen</string>
+    <string name="glass_style">Flüssiges Glas</string>
+    <string name="glass_style_desc">Durchscheinende Milchglas-Flächen mit hellem Rand. Hinter der App-Übersicht und geöffneten Ordnern wird der Hintergrund weichgezeichnet (ab Android 12).</string>
+    <string name="glass_style_desc_low">Durchscheinende Milchglas-Flächen mit hellem Rand. Die Hintergrund-Unschärfe ist auf diesem Smartphone aus, damit es schnell bleibt.</string>
 </resources>

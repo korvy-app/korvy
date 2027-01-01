@@ -604,4 +604,7 @@
     <string name="home_search_bar">Barra de búsqueda en la pantalla de inicio</string>
     <string name="home_search_bar_desc">Muestra la barra de búsqueda (y el botón del asistente) abajo en la pantalla de inicio. Si está desactivada, desliza hacia arriba al cajón de apps para buscar y mantén pulsada la pantalla de inicio para abrir Ajustes.</string>
     <string name="remove_from_stack">Sacar de la pila</string>
+    <string name="glass_style">Cristal líquido</string>
+    <string name="glass_style_desc">Paneles translúcidos esmerilados con un borde brillante. El fondo se difumina detrás del cajón de apps y de las carpetas abiertas (Android 12 o posterior).</string>
+    <string name="glass_style_desc_low">Paneles translúcidos esmerilados con un borde brillante. En este teléfono el fondo no se difumina, para que vaya rápido.</string>
 </resources>

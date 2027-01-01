@@ -430,6 +430,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     fun setSuggestions(v: Boolean) = save { la.settings.setSuggestions(v) }
     fun setSmartSearch(v: Boolean) = save { la.settings.setSmartSearch(v) }
     fun setHomeSearchBar(v: Boolean) = save { la.settings.setHomeSearchBar(v) }
+    fun setGlass(v: Boolean) = save { la.settings.setGlass(v) }
     fun setGridSize(cols: Int, rows: Int) = save { la.settings.setGridSize(cols, rows) }
     fun setDrawerMatchesHome(v: Boolean) = save { la.settings.setDrawerMatchesHome(v) }
 

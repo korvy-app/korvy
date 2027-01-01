@@ -126,7 +126,8 @@ fun AppDrawer(
     Column(
         modifier
             .fillMaxSize()
-            .background(Color(0xE6101418)) // solid enough to read, light enough to feel layered
+            // Solid enough to read, light enough to feel layered; the glass style shows the blurred background through.
+            .background(if (LocalGlass.current) Glass.drawerScrim(LocalBackdropBlurred.current) else Color(0xE6101418))
             .statusBarsPadding()
             .navigationBarsPadding()
             .imePadding()
@@ -156,7 +157,11 @@ fun AppDrawer(
                 }
             }),
             shape = RoundedCornerShape(26.dp),
-            colors = OutlinedTextFieldDefaults.colors(
+            colors = if (LocalGlass.current) OutlinedTextFieldDefaults.colors(
+                focusedTextColor = Color.White, unfocusedTextColor = Color.White,
+                focusedContainerColor = Color.White.copy(alpha = 0.16f), unfocusedContainerColor = Color.White.copy(alpha = 0.12f),
+                focusedBorderColor = Color.White.copy(alpha = 0.55f), unfocusedBorderColor = Color.White.copy(alpha = 0.28f),
+            ) else OutlinedTextFieldDefaults.colors(
                 focusedTextColor = Color.White, unfocusedTextColor = Color.White,
                 unfocusedBorderColor = Color.White.copy(alpha = 0.3f),
             ),

@@ -127,14 +127,31 @@ fun Root(vm: LauncherViewModel, host: Host) {
     }
     WallpaperFollowsPages(homeGrid.pages, pagePosition, enabled = bgFiles.isEmpty(), smooth = animations, settled = { pager.settledPage })
 
-    LauncherTheme(animations) {
+    // Glass style: blur the background behind the app drawer and open folders (not on low-end phones, where a
+    // full-screen blur costs too much). The system wallpaper gets the window blur; our own pictures blur in place.
+    val wantBlur = settings.glass && vm.tier != app.korvy.launcher.core.Tier.LOW &&
+        (screen == Screen.DRAWER || (openFolder != null && screen == Screen.HOME))
+    val wallpaperBlurred = rememberBackdropBlur(wantBlur && bgFiles.isEmpty(), animations)
+    val pictureBlur = androidx.compose.animation.core.animateFloatAsState(
+        if (wantBlur && bgFiles.isNotEmpty()) Glass.BLUR_PX / 2f else 0f, Motion.fade(animations), label = "bgBlur")
+    val blurred = if (bgFiles.isEmpty()) wallpaperBlurred else wantBlur && android.os.Build.VERSION.SDK_INT >= 31
+    // An open folder sits over the home screen itself, so that blurs too (the drawer covers it, so no need there).
+    val homeBlur = androidx.compose.animation.core.animateFloatAsState(
+        if (blurred && openFolder != null && screen == Screen.HOME) Glass.BLUR_PX / 3f else 0f, Motion.fade(animations), label = "homeBlur")
+
+    LauncherTheme(animations, glass = settings.glass) {
+      androidx.compose.runtime.CompositionLocalProvider(LocalBackdropBlurred provides blurred) {
         Box(Modifier.fillMaxSize()) {
             LauncherBackground(bgFiles, settings.slideshow && proUnlocked(vm), settings.slideshowMinutes,
-                parallax = if (animations && homeGrid.pages > 1) pagePosition else null)
+                parallax = if (animations && homeGrid.pages > 1) pagePosition else null, blur = { pictureBlur.value })
             // The home screen fades out under the app list so its clock doesn't show through.
             val homeAlpha by androidx.compose.animation.core.animateFloatAsState(
                 if (screen == Screen.HOME) 1f else 0f, Motion.fade(animations), label = "home")
-            Box(Modifier.fillMaxSize().graphicsLayer { alpha = homeAlpha }) { HomeScreen(
+            Box(Modifier.fillMaxSize().graphicsLayer {
+                alpha = homeAlpha
+                val r = homeBlur.value
+                renderEffect = if (r > 0.5f && android.os.Build.VERSION.SDK_INT >= 31) androidx.compose.ui.graphics.BlurEffect(r, r) else null
+            }) { HomeScreen(
                 suggestions, vm.repo,
                 onOpenDrawer = { vm.open(Screen.DRAWER) },
                 onOpenSearch = { vm.openSearch() },
@@ -262,6 +279,7 @@ fun Root(vm: LauncherViewModel, host: Host) {
                 Tutorial(isDefaultHome, { vm.tourSetDefaultHome(host.setDefaultHome) }, onDone = { vm.finishTutorial() })
             }
         }
+      }
         BackHandler(enabled = openFolder != null) { vm.openFolder.value = null }
         BackHandler(enabled = screen != Screen.HOME) {
             when (screen) {

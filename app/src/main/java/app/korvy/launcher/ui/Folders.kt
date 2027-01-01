@@ -59,7 +59,7 @@ fun folderEntry(cellValue: String, f: Folder) = AppEntry(cellValue, f.name, "", 
 fun FolderIcon(f: Folder, apps: Map<String, AppEntry>, repo: AppRepository, size: Dp) {
     if (size <= 0.dp) return // a very short window leaves no room; a negative corner would crash Compose
     val inner = ((size - 10.dp) / 2).coerceAtLeast(0.dp)
-    Box(Modifier.size(size).clip(RoundedCornerShape(size * 0.28f)).background(Color.White.copy(alpha = 0.28f)).padding(3.dp)) {
+    Box(Modifier.size(size).panel(RoundedCornerShape(size * 0.28f), Color.White.copy(alpha = 0.28f)).padding(3.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             f.keys.mapNotNull(apps::get).take(4).chunked(2).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) { row.forEach { AppIcon(it, repo, inner) } }
@@ -102,13 +102,13 @@ fun FolderView(
     val focusRequester = remember { androidx.compose.ui.focus.FocusRequester() }
     val focus = androidx.compose.ui.platform.LocalFocusManager.current
     Box(
-        Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f))
+        Modifier.fillMaxSize().background(if (LocalGlass.current) Glass.folderScrim(LocalBackdropBlurred.current) else Color.Black.copy(alpha = 0.45f))
             .clickable(interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) { onRename(name); onClose() }
             .testTag("folder_view"),
         contentAlignment = Alignment.Center,
     ) {
         Column(
-            Modifier.fillMaxWidth(0.86f).clip(RoundedCornerShape(28.dp)).background(Color(0xE61E2238))
+            Modifier.fillMaxWidth(0.86f).panel(RoundedCornerShape(28.dp), Color(0xE61E2238), glassTint = Color(0xFFB8C4E0), solidWithoutBlur = true)
                 .clickable(interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) {}
                 .padding(18.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
