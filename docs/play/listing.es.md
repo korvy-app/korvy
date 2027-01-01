@@ -23,6 +23,7 @@ RÁPIDO Y SENCILLO
 • Desliza entre páginas de inicio, añade widgets y muévelos o cambia su tamaño, agrupa apps en carpetas.
 • Una cuadrícula que se ajusta a tu pantalla, de teléfonos pequeños a tablets, o elige tus propias columnas y filas.
 • Tus propios fondos y sugerencias de apps según la hora del día.
+• Estilo Cristal líquido (liquid glass): paneles de cristal esmerilado translúcidos, con el fondo difuminado tras el cajón de apps y las carpetas.
 
 KORVY, TU ASISTENTE (OPCIONAL)
 • Entiende comandos en español: “abre la cámara”, “pon una alarma a las 7”, “escríbele a Jen que voy tarde”, “¿qué tiempo hace en Madrid?”.

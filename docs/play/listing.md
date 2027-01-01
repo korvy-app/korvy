@@ -21,6 +21,7 @@ FAST AND SIMPLE
 • Swipe between home pages, add widgets and move or resize them, group apps into folders.
 • A grid that fits your screen, from small phones to tablets, or pick your own columns and rows.
 • Your own backgrounds and app suggestions for the time of day.
+• Liquid glass style: frosted, see-through glass panels, with your wallpaper blurred behind the app drawer and folders.
 • In English, Spanish, Portuguese, French and German.
 
 KORVY, YOUR ASSISTANT (OPTIONAL)

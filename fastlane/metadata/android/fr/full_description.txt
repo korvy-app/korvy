@@ -10,6 +10,7 @@ RAPIDE ET SIMPLE
 • Rapide même sur les anciens téléphones ; les animations se désactivent d'elles-mêmes sur les plus lents.
 • Recherchez des applis par leurs initiales ou avec des fautes de frappe, ainsi que des contacts, une calculatrice et le moteur de recherche de votre choix.
 • Grille d'accueil, dossiers, widgets, vos propres fonds d'écran et des suggestions d'applis selon l'heure.
+• Style Verre liquide (liquid glass) : panneaux en verre dépoli translucides, avec le fond flouté derrière le tiroir d'applications et les dossiers.
 
 KORVY, VOTRE ASSISTANT (FACULTATIF)
 • Fonctionne entièrement sur votre téléphone : choisissez un petit modèle d'IA (Gemma, Qwen, SmolLM et d'autres). Rien de ce que vous demandez n'est envoyé à une entreprise d'IA.

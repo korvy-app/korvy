@@ -23,6 +23,7 @@ RÁPIDO E SIMPLES
 • Deslize entre páginas da tela inicial, adicione widgets e mova ou redimensione, agrupe apps em pastas.
 • Uma grade que se ajusta à sua tela, de celulares pequenos a tablets, ou escolha suas próprias colunas e linhas.
 • Seus próprios planos de fundo e sugestões de apps para cada hora do dia.
+• Estilo Vidro líquido (liquid glass): painéis de vidro fosco translúcidos, com o fundo desfocado atrás da gaveta de apps e das pastas.
 
 KORVY, SEU ASSISTENTE (OPCIONAL)
 • Roda totalmente no seu celular: escolha um modelo de IA pequeno (Gemma, Qwen, SmolLM e outros) ou adicione o seu do Hugging Face. Nada do que você pergunta é enviado para uma empresa de IA.

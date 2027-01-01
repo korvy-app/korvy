@@ -10,6 +10,7 @@ RÁPIDO Y SENCILLO
 • Rápido incluso en teléfonos antiguos; las animaciones se desactivan solas en los más lentos.
 • Busca apps por sus iniciales o con errores de escritura, además de contactos, una calculadora y el buscador web que elijas.
 • Cuadrícula de inicio, carpetas, widgets, tus propios fondos y sugerencias de apps según la hora del día.
+• Estilo Cristal líquido (liquid glass): paneles de cristal esmerilado translúcidos, con el fondo difuminado tras el cajón de apps y las carpetas.
 
 KORVY, TU ASISTENTE (OPCIONAL)
 • Entiende comandos en español: “abre la cámara”, “pon una alarma a las 7”, “escríbele a Jen que voy tarde”, “¿qué tiempo hace en Madrid?”.

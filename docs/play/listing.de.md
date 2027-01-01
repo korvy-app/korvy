@@ -23,6 +23,7 @@ SCHNELL UND EINFACH
 • Wische zwischen Startseiten, füge Widgets hinzu, verschiebe sie oder ändere ihre Größe, gruppiere Apps in Ordnern.
 • Ein Raster, das zu deinem Bildschirm passt, vom kleinen Smartphone bis zum Tablet, oder eigene Spalten und Zeilen.
 • Eigene Hintergründe und App-Vorschläge passend zur Tageszeit.
+• Stil Flüssiges Glas (Liquid Glass): durchscheinende Milchglas-Flächen, der Hintergrund hinter App-Übersicht und Ordnern wird unscharf.
 
 KORVY, DEIN ASSISTENT (OPTIONAL)
 • Läuft vollständig auf deinem Smartphone: Wähle ein kleines KI-Modell (Gemma, Qwen, SmolLM und mehr) oder füge dein eigenes von Hugging Face hinzu. Nichts, was du fragst, geht an ein KI-Unternehmen.

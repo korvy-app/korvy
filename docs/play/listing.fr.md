@@ -23,6 +23,7 @@ RAPIDE ET SIMPLE
 • Passez d'une page d'accueil à l'autre, ajoutez des widgets, déplacez-les ou redimensionnez-les, regroupez des applis en dossiers.
 • Une grille adaptée à votre écran, des petits téléphones aux tablettes, ou choisissez vos colonnes et rangées.
 • Vos propres fonds d'écran et des suggestions d'applis selon l'heure.
+• Style Verre liquide (liquid glass) : panneaux en verre dépoli translucides, avec le fond flouté derrière le tiroir d'applications et les dossiers.
 
 KORVY, VOTRE ASSISTANT (FACULTATIF)
 • Fonctionne entièrement sur votre téléphone : choisissez un petit modèle d'IA (Gemma, Qwen, SmolLM et d'autres) ou ajoutez le vôtre depuis Hugging Face. Rien de ce que vous demandez n'est envoyé à une entreprise d'IA.

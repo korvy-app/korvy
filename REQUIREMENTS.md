@@ -272,6 +272,10 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
   blur-behind with a dim of 0 leaves SurfaceFlinger's dim layer "invisible" so it skips the blur. Fixed with
   FLAG_BLUR_BEHIND + FLAG_DIM_BEHIND at dimAmount 0.01; verified on the 9 Pro (wallpaper blurred behind the drawer,
   cleared on close, no crash; debug build uninstalled after). Released as 0.19.13 (versionCode 53).
+  Play listing (all 8): two captioned Liquid glass screenshots per language (1b_glass, 1c_glass_home; made with
+  scripts/store_shot.py from 4a captures over a generated abstract picture, demo-mode status bar) and a Liquid glass
+  bullet in the full description, which also names the English term in the translations so the search finds it.
+  play_upload.py `listing` now uploads each translated folder's own screenshots.
 - 2026-12-30: **Release 0.19.12 (versionCode 52)**: the pager-freeze / drawer-on-sideways-swipe fix (below), to all 3
   Play tracks at 100% + GitHub FOSS. Notes in five languages repeat the recent changes (stacks, hide search bar,
   drawer flick, reachable pages, resize fix) with the new fix first. Release APK launch-checked on the 4a (474 ms, crash:0).

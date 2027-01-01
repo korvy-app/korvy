@@ -10,6 +10,7 @@ SCHNELL UND EINFACH
 • Flott auch auf älteren Smartphones; auf langsamen Geräten schalten sich Animationen automatisch ab.
 • Suche Apps über Anfangsbuchstaben oder mit Tippfehlern, dazu Kontakte, einen Rechner und die Websuche deiner Wahl.
 • Startbildschirm-Raster, Ordner, Widgets, eigene Hintergründe und App-Vorschläge passend zur Tageszeit.
+• Stil Flüssiges Glas (Liquid Glass): durchscheinende Milchglas-Flächen, der Hintergrund hinter App-Übersicht und Ordnern wird unscharf.
 
 KORVY, DEIN ASSISTENT (OPTIONAL)
 • Läuft vollständig auf deinem Smartphone: Wähle ein kleines KI-Modell (Gemma, Qwen, SmolLM und mehr). Nichts, was du fragst, geht an ein KI-Unternehmen.

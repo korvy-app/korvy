@@ -10,6 +10,7 @@ RÁPIDO E SIMPLES
 • Rápido até em celulares antigos; as animações se desativam sozinhas nos mais lentos.
 • Pesquise apps pelas iniciais ou com erros de digitação, além de contatos, uma calculadora e o buscador que você escolher.
 • Grade da tela inicial, pastas, widgets, seus próprios planos de fundo e sugestões de apps para cada hora do dia.
+• Estilo Vidro líquido (liquid glass): painéis de vidro fosco translúcidos, com o fundo desfocado atrás da gaveta de apps e das pastas.
 
 KORVY, SEU ASSISTENTE (OPCIONAL)
 • Roda totalmente no seu celular: escolha um modelo de IA pequeno (Gemma, Qwen, SmolLM e outros). Nada do que você pergunta é enviado para uma empresa de IA.

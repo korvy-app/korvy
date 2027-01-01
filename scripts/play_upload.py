@@ -113,8 +113,8 @@ def parse_listing(md_path):
 
 
 def listing(s, md_path, images_dir, langs=("en-US",), images=True):
-    """Uploads the store text (to each of [langs]) and, for the default language, all images, in one edit.
-    Translations without their own images show the default-language ones on Play."""
+    """Uploads the store text and the screenshots to each of [langs], plus the icon and feature graphic when
+    [images_dir] has them, in one edit. Translations without their own images show the default-language ones."""
     title, short, full = parse_listing(md_path)
     edit = ok(s.post(f"{API}/edits"))["id"]
     lang = langs[0]
@@ -126,17 +126,21 @@ def listing(s, md_path, images_dir, langs=("en-US",), images=True):
         if not images:
             ok(s.post(f"{API}/edits/{edit}:commit")); edit = None
             print("Store listing saved."); return
-        def put_images(kind, files):
-            ok(s.delete(f"{API}/edits/{edit}/listings/{lang}/{kind}"))
+        def put_images(lg, kind, files):
+            ok(s.delete(f"{API}/edits/{edit}/listings/{lg}/{kind}"))
             for f in files:
                 with open(f, "rb") as fh:
-                    ok(s.post(f"{UPLOAD}/edits/{edit}/listings/{lang}/{kind}", params={"uploadType": "media"},
+                    ok(s.post(f"{UPLOAD}/edits/{edit}/listings/{lg}/{kind}", params={"uploadType": "media"},
                               headers={"Content-Type": "image/png"}, data=fh, timeout=300))
-            print(f"{kind}: {len(files)} uploaded")
-        put_images("icon", [os.path.join(images_dir, "icon.png")])
-        put_images("featureGraphic", [os.path.join(images_dir, "featureGraphic.png")])
+            print(f"{lg} {kind}: {len(files)} uploaded")
+        # Icon and feature graphic only where the folder has them (the default language); screenshots go to every
+        # listing in the group, so a translated folder (e.g. es → es-419, es-US, es-ES) gets its captioned shots.
+        for kind in ("icon", "featureGraphic"):
+            f = os.path.join(images_dir, f"{kind}.png")
+            if os.path.exists(f): put_images(lang, kind, [f])
         shots = sorted(os.path.join(images_dir, "phoneScreenshots", f) for f in os.listdir(os.path.join(images_dir, "phoneScreenshots")) if f.endswith(".png"))
-        put_images("phoneScreenshots", shots)
+        if len(shots) > 8: sys.exit(f"{len(shots)} screenshots; Play allows 8.")
+        for lg in langs: put_images(lg, "phoneScreenshots", shots)
         ok(s.post(f"{API}/edits/{edit}:commit"))
         edit = None
         print("Store listing saved.")
