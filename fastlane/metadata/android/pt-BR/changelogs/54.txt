@@ -1,0 +1,6 @@
+- Corrigido: um deslize rápido que começava num widget podia agir como toque longo e travar as páginas.
+- Corrigido: travamentos raros com widgets, nas configurações de voz e no Android 10.
+- Novo: relatórios de falhas privados (Configurações → Ajuda). Ficam no seu celular; nada é enviado a menos que você envie por e-mail.
+- Estilo Vidro líquido (Configurações → Aparência).
+- Pilhas de widgets.
+Obrigado pelos avisos!

@@ -1,0 +1,6 @@
+- Corregido: un deslizamiento rápido que empezaba en un widget podía actuar como pulsación larga y bloquear las páginas.
+- Corregido: bloqueos poco frecuentes con widgets, en Ajustes de voz y en Android 10.
+- Nuevo: informes de fallos privados (Ajustes → Ayuda). Se quedan en tu teléfono; no se envía nada salvo que tú lo envíes por correo.
+- Estilo Cristal líquido (Ajustes → Aspecto).
+- Pilas de widgets.
+¡Gracias por vuestros avisos!

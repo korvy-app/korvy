@@ -1,0 +1,6 @@
+- Behoben: Ein schnelles Wischen, das auf einem Widget begann, konnte wie langes Drücken wirken und die Seiten blockieren.
+- Behoben: seltene Hänger mit Widgets, in den Spracheinstellungen und unter Android 10.
+- Neu: private Absturzberichte (Einstellungen → Hilfe). Sie bleiben auf dem Telefon; nichts wird gesendet, außer du schickst es per E-Mail.
+- Stil Flüssiges Glas (Einstellungen → Darstellung).
+- Widget-Stapel.
+Danke für eure Meldungen!

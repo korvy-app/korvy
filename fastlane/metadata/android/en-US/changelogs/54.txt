@@ -1,0 +1,6 @@
+- Fixed: a quick swipe that started on a widget could act like a long press and make the home pages stick.
+- Fixed: rare freezes with widgets, in Voice settings and on Android 10.
+- New: private crash reports (Settings → Help → Crash reports). They stay on your phone; nothing is sent unless you choose to email one.
+- Liquid glass style (Settings → Look and feel).
+- Widget stacks, and hide the home search bar.
+Thanks for your reports!

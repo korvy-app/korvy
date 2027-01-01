@@ -1,0 +1,6 @@
+- Corrigé : un balayage rapide commencé sur un widget pouvait agir comme un appui long et bloquer les pages.
+- Corrigé : rares blocages avec les widgets, dans les réglages de voix et sous Android 10.
+- Nouveau : rapports de plantage privés (Paramètres → Aide). Ils restent sur votre téléphone ; rien n'est envoyé sauf si vous l'envoyez par e-mail.
+- Style Verre liquide (Paramètres → Apparence).
+- Piles de widgets.
+Merci pour vos retours !
