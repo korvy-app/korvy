@@ -276,6 +276,8 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
   Crash reports shows the full text; Send by email (support address, user picks the app) or Delete. Nothing is sent
   automatically. Verified on the 4a: forced crash (am crash) and freeze (SIGSTOP + taps → ANR dialog) both reported
   with breadcrumbs; dialog, share sheet and delete work; 6 fast swipes over a widget no longer log a hold.
+  Released as **0.19.14** (versionCode 54) on internal, alpha and production (100%, in review) and GitHub FOSS;
+  release APK launch-checked on the 4a (537 ms, no crash). Replied to François's review (page 5 stuck, French).
 - 2026-12-31: **Liquid glass style** (Settings → Look and feel → Liquid glass, off by default; asked for by a user by
   email). Panels become see-through frosted glass with a bright rim (`Modifier.panel` / `Glass` in ui/Theme.kt): the
   home search bar, the set-as-home card, folder icons, the open-folder panel and the drawer's search field. Behind the
