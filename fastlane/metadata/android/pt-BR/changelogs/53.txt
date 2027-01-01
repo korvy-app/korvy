@@ -1,0 +1,8 @@
+- Novo: estilo Vidro líquido (Configurações → Aparência). Painéis translúcidos foscos, com o fundo desfocado atrás da gaveta de apps e das pastas.
+- Corrigido: as páginas podiam parar de deslizar depois de segurar um widget.
+- Novo: pilhas de widgets.
+- Novo: ocultar a barra de pesquisa da tela inicial.
+- Um gesto rápido para cima abre a gaveta.
+- Páginas extras mais fáceis de alcançar.
+- Redimensionar um widget não esconde mais o vizinho.
+Obrigado pelas sugestões!

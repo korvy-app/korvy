@@ -267,8 +267,11 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
   pictures with a RenderEffect blur, and the home screen itself behind an open folder. Not on low-end phones
   (performance rules: no heavy blur), and where there is no blur the drawer and folder keep darker, solid fills so
   text stays readable. Checked on the Pixel 4a (Android 13, which has no cross-window blur): picture blur, folder
-  over blurred home, the no-blur fallback; unit tests pass, no crashes. The wallpaper blur still needs a check on a
-  phone that supports it (Pixel 9 Pro).
+  over blurred home, the no-blur fallback; unit tests pass, no crashes. On the Pixel 9 Pro the wallpaper blur first
+  did nothing: `Window.setBackgroundBlurRadius` only works on translucent windows (the launcher's is opaque), and
+  blur-behind with a dim of 0 leaves SurfaceFlinger's dim layer "invisible" so it skips the blur. Fixed with
+  FLAG_BLUR_BEHIND + FLAG_DIM_BEHIND at dimAmount 0.01; verified on the 9 Pro (wallpaper blurred behind the drawer,
+  cleared on close, no crash; debug build uninstalled after). Released as 0.19.13 (versionCode 53).
 - 2026-12-30: **Release 0.19.12 (versionCode 52)**: the pager-freeze / drawer-on-sideways-swipe fix (below), to all 3
   Play tracks at 100% + GitHub FOSS. Notes in five languages repeat the recent changes (stacks, hide search bar,
   drawer flick, reachable pages, resize fix) with the new fix first. Release APK launch-checked on the 4a (474 ms, crash:0).

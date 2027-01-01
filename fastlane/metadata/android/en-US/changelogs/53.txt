@@ -1,0 +1,8 @@
+- New: Liquid glass style (Settings → Look and feel). Frosted see-through panels, with the background blurred behind the app drawer and folders.
+- Fixed: home pages could stop swiping after holding a widget.
+- New: widget stacks. Drop a widget onto another, then swipe sideways.
+- New: hide the home search bar (Settings → Home screen).
+- Quick flick up opens the app drawer.
+- Extra home pages are easier to reach.
+- Resizing a widget no longer hides its neighbor.
+Thanks for the suggestions!

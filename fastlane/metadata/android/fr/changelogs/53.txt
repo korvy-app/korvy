@@ -1,0 +1,8 @@
+- Nouveau : style Verre liquide (Paramètres → Apparence). Panneaux translucides dépolis, fond flouté derrière le tiroir et les dossiers.
+- Corrigé : les pages pouvaient cesser de défiler après un appui long sur un widget.
+- Nouveau : piles de widgets.
+- Nouveau : masquer la barre de recherche de l'accueil.
+- Un geste rapide vers le haut ouvre le tiroir.
+- Pages supplémentaires plus faciles d'accès.
+- Redimensionner un widget ne masque plus son voisin.
+Merci pour vos suggestions !

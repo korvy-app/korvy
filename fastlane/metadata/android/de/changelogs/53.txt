@@ -1,0 +1,8 @@
+- Neu: Stil Flüssiges Glas (Einstellungen → Darstellung). Durchscheinende Milchglas-Flächen, Hintergrund hinter App-Übersicht und Ordnern unscharf.
+- Behoben: Startseiten ließen sich nach langem Drücken auf ein Widget nicht mehr wischen.
+- Neu: Widget-Stapel.
+- Neu: Suchleiste auf dem Startbildschirm ausblenden.
+- Kurzes Wischen nach oben öffnet die App-Übersicht.
+- Zusätzliche Seiten leichter erreichbar.
+- Widget-Größe ändern verdeckt keine Nachbarn mehr.
+Danke für eure Vorschläge!

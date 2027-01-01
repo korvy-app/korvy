@@ -1,0 +1,8 @@
+- Nuevo: estilo Cristal líquido (Ajustes → Aspecto). Paneles translúcidos esmerilados y el fondo difuminado tras el cajón de apps y las carpetas.
+- Corregido: las páginas podían dejar de deslizarse tras mantener un widget.
+- Nuevo: pilas de widgets.
+- Nuevo: ocultar la barra de búsqueda de inicio.
+- Un gesto rápido hacia arriba abre el cajón.
+- Páginas extra más fáciles de alcanzar.
+- Cambiar el tamaño de un widget ya no oculta el de al lado.
+¡Gracias por las sugerencias!
