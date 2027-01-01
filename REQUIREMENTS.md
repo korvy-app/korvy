@@ -259,6 +259,23 @@ Domain korvy.app; GitHub org `korvy-app`. Trademark and launch steps: `docs/KORV
 - Measured on the Pixel 4a (time to first frame, cold, 8 runs): 348 ms median without, **312 ms with** the profile.
 
 ## Status / log
+- 2027-01-01: **Freeze (ANR) fixes and private crash reports** (from the Play vitals review; user-perceived ANR
+  rate on 0.19.8 was 0.7–1.4%, over Play's 0.47% line). Main-thread calls into other processes moved off it: widget
+  size is only sent when it changes (`ui/Widgets.kt`, Gionee P61 ANR); widget provider info is cached and looked up on
+  IO (`data/Widgets.info`, Galaxy A06 ANR), widget clean-up at start runs on a background thread; Voice settings reads
+  the TTS voice list on IO and only once the engine is ready (itel A50 ANR; the wait loop never stopped early);
+  the grid's screen size is read off the main thread (Android 10 lock, Gionee P61 ANR).
+  **Phantom widget hold fixed:** a quick swipe that started on a widget fired its long-press 0.4 s later
+  (onInterceptTouchEvent stops seeing events once no child takes the touch), briefly holding the pages. Now cancelled
+  in `WidgetView.dispatchTouchEvent`. Found with the new breadcrumbs; likely behind "stuck on page 5" reports.
+  **Private crash reports** (owner decision; Play vitals can't carry breadcrumbs and strips exception messages, and
+  Crashlytics would break the privacy promise): `core/Breadcrumbs` (ring of 60, never app names or typed text) and
+  `platform/CrashLog` (main process only). Crashes write a report with the stack and breadcrumbs, then go on to
+  Android as before. Android 11+: at the next start, ANRs and native crashes from ApplicationExitInfo become reports
+  (main-thread trace, previous run's breadcrumbs, 128-byte process state summary). Newest 3 kept. Settings → Help →
+  Crash reports shows the full text; Send by email (support address, user picks the app) or Delete. Nothing is sent
+  automatically. Verified on the 4a: forced crash (am crash) and freeze (SIGSTOP + taps → ANR dialog) both reported
+  with breadcrumbs; dialog, share sheet and delete work; 6 fast swipes over a widget no longer log a hold.
 - 2026-12-31: **Liquid glass style** (Settings → Look and feel → Liquid glass, off by default; asked for by a user by
   email). Panels become see-through frosted glass with a bright rim (`Modifier.panel` / `Glass` in ui/Theme.kt): the
   home search bar, the set-as-home card, folder icons, the open-folder panel and the drawer's search field. Behind the

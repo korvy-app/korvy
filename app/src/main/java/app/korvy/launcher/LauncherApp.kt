@@ -19,8 +19,17 @@ import app.korvy.launcher.assistant.WakeWordService
 import app.korvy.launcher.data.Settings
 import app.korvy.launcher.data.Widgets
 
-/** Holds the app-wide stores. No analytics, crash reporting or network code is initialised here or anywhere. */
+/** Holds the app-wide stores. No analytics, automatic crash reporting or network code is initialised here or
+ *  anywhere; crash and freeze reports stay on the phone (platform/CrashLog) until the user chooses to send one. */
 class LauncherApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        // Main process only: the model and voice process would write over the same files.
+        val proc = if (android.os.Build.VERSION.SDK_INT >= 28) getProcessName()
+            else runCatching { java.io.File("/proc/self/cmdline").readText().trimEnd('\u0000') }.getOrDefault(packageName)
+        if (proc == packageName) app.korvy.launcher.platform.CrashLog.install(this)
+    }
+
     val apps by lazy { AppRepository(this) }
     val usage by lazy { UsageStore(this) }
     val privacy by lazy { HiddenStore(this) }

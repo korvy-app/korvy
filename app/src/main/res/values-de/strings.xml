@@ -607,4 +607,9 @@
     <string name="glass_style">Flüssiges Glas</string>
     <string name="glass_style_desc">Durchscheinende Milchglas-Flächen mit hellem Rand. Hinter der App-Übersicht und geöffneten Ordnern wird der Hintergrund weichgezeichnet (ab Android 12).</string>
     <string name="glass_style_desc_low">Durchscheinende Milchglas-Flächen mit hellem Rand. Die Hintergrund-Unschärfe ist auf diesem Smartphone aus, damit es schnell bleibt.</string>
+    <string name="crash_reports">Absturzberichte</string>
+    <string name="crash_reports_note">Korvy speichert seine letzten Abstürze und Hänger auf diesem Telefon, mit den Schritten direkt davor (nie App-Namen oder Eingaben). Nichts wird gesendet, außer du sendest es, und du kannst vorher alles lesen.</string>
+    <string name="crash_reports_none">Keine Abstürze oder Hänger gespeichert.</string>
+    <string name="send_by_email">Per E-Mail senden</string>
+    <string name="close">Schließen</string>
 </resources>

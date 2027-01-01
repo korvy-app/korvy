@@ -1,5 +1,6 @@
 package app.korvy.launcher
 
+import app.korvy.launcher.platform.CrashLog
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -42,8 +43,9 @@ class MainActivity : FragmentActivity() {
         )
         Orientation.follow(this)
         setContent { Root(vm, host); app.korvy.launcher.ui.RateNote(vm) }
-        // Free widget ids left behind (e.g. a widget whose app was uninstalled); after the first frame.
-        window.decorView.post { runCatching { (application as LauncherApp).widgets.cleanUp() } }
+        // Free widget ids left behind (e.g. a widget whose app was uninstalled); after the first frame, off the main
+        // thread (each widget is a call into Android's widget service, which can stall).
+        window.decorView.post { Thread { runCatching { (application as LauncherApp).widgets.cleanUp() } }.start() }
         if (intent?.action == ACTION_OPEN_ASSISTANT) vm.openAssistant()
         if (intent?.action == ACTION_OPEN_MODELS) vm.open(Screen.MODELS)
         // The one-time note asking for a rating (Play build only): at a pause the user chose, back home from Settings
@@ -84,6 +86,7 @@ class MainActivity : FragmentActivity() {
 
     override fun onStop() {
         super.onStop()
+        CrashLog.log("launcher hidden")
         onScreen = false
         vm.onStopped()
         runCatching { (application as LauncherApp).widgets.host.stopListening() }
@@ -91,6 +94,7 @@ class MainActivity : FragmentActivity() {
 
     override fun onStart() {
         super.onStart()
+        CrashLog.log("launcher shown")
         // Widgets update only while the home screen can be seen.
         runCatching { (application as LauncherApp).widgets.host.startListening() }
     }

@@ -607,4 +607,9 @@
     <string name="glass_style">Vidro líquido</string>
     <string name="glass_style_desc">Painéis translúcidos foscos com borda brilhante. O fundo fica desfocado atrás da gaveta de apps e das pastas abertas (Android 12 ou mais recente).</string>
     <string name="glass_style_desc_low">Painéis translúcidos foscos com borda brilhante. O desfoque do fundo fica desligado neste celular para continuar rápido.</string>
+    <string name="crash_reports">Relatórios de falhas</string>
+    <string name="crash_reports_note">O Korvy guarda neste celular as últimas falhas e travamentos, com os passos logo antes (nunca nomes de apps nem o que você digitou). Nada é enviado a menos que você envie, e você pode ler tudo antes.</string>
+    <string name="crash_reports_none">Nenhuma falha ou travamento registrado.</string>
+    <string name="send_by_email">Enviar por e-mail</string>
+    <string name="close">Fechar</string>
 </resources>

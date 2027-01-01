@@ -11,7 +11,8 @@ tracked in `docs/KORVY_SETUP_PROGRESS.md`.
   anything from it into committed files: this repo is meant to become public.
 
 ## Non-negotiables (from the owner)
-- **Privacy:** no analytics, no crash reporting, no accounts, no ads, and never anything sent to a server of ours
+- **Privacy:** no analytics, no automatic crash reporting (crash/freeze reports and breadcrumbs stay on the phone in
+  `platform/CrashLog.kt`; the user can choose to email them from Settings), no accounts, no ads, and never anything sent to a server of ours
   (there is none). INTERNET is only for opt-in online features, each behind its own switch and host allow-list in
   `platform/Net.kt`. No Google Play services or Firebase.
   Google *code* may appear only in the `play` flavour (e.g. Play Billing for the Pro unlock), never in `foss`.

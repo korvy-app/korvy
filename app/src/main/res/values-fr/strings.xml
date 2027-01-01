@@ -607,4 +607,9 @@
     <string name="glass_style">Verre liquide</string>
     <string name="glass_style_desc">Panneaux translucides dépolis avec un bord lumineux. Le fond est flouté derrière le tiroir d\'applications et les dossiers ouverts (Android 12 ou plus récent).</string>
     <string name="glass_style_desc_low">Panneaux translucides dépolis avec un bord lumineux. Le flou du fond est désactivé sur ce téléphone pour rester rapide.</string>
+    <string name="crash_reports">Rapports de plantage</string>
+    <string name="crash_reports_note">Korvy garde sur ce téléphone ses derniers plantages et blocages, avec les étapes juste avant (jamais les noms d\'applis ni ce que vous avez tapé). Rien n\'est envoyé sauf si vous l\'envoyez, et vous pouvez tout lire avant.</string>
+    <string name="crash_reports_none">Aucun plantage ni blocage enregistré.</string>
+    <string name="send_by_email">Envoyer par e-mail</string>
+    <string name="close">Fermer</string>
 </resources>

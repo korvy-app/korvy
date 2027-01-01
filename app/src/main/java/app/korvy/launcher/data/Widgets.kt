@@ -40,7 +40,14 @@ class Widgets(context: Context) {
         prefs.edit().putString("placed", list.joinToString(",") { "${it.id}:${it.size}" }).apply()
     }
 
-    fun info(id: Int): AppWidgetProviderInfo? = manager.getAppWidgetInfo(id)
+    private val infos = java.util.concurrent.ConcurrentHashMap<Int, AppWidgetProviderInfo>()
+
+    /** A widget's provider details. Asking Android is a call into another process that can stall, so the answer is
+     *  kept; call it off the main thread when it may not be cached yet (an ANR on a Galaxy A06 came from here). */
+    fun info(id: Int): AppWidgetProviderInfo? = infos[id] ?: manager.getAppWidgetInfo(id)?.also { infos[id] = it }
+
+    /** [info] if it's already known, without asking Android. */
+    fun cachedInfo(id: Int): AppWidgetProviderInfo? = infos[id]
 
     /** Widgets that can be added, leaving out this app's and those of hidden apps. */
     fun providers(hiddenPackages: Set<String>): List<AppWidgetProviderInfo> =
@@ -53,7 +60,7 @@ class Widgets(context: Context) {
         save(_placed.value.filterNot { it.id == id } + PlacedWidget(id, size))
     }
 
-    fun remove(id: Int) { host.deleteAppWidgetId(id); save(_placed.value.filterNot { it.id == id }) }
+    fun remove(id: Int) { infos.remove(id); host.deleteAppWidgetId(id); save(_placed.value.filterNot { it.id == id }) }
 
     /** Widgets used to stack above the grid; since 0.17 they live in it. True once they've been moved in. */
     val movedIntoGrid get() = prefs.getBoolean("in_grid", false)
@@ -72,8 +79,9 @@ class Widgets(context: Context) {
     fun cleanUp() {
         val placed = _placed.value.map { it.id }.toSet() + listOfNotNull(pendingConfigure)
         runCatching { host.appWidgetIds.filter { it !in placed }.forEach { host.deleteAppWidgetId(it) } }
-        // A widget whose app was uninstalled has no provider any more.
-        save(_placed.value.filter { manager.getAppWidgetInfo(it.id) != null })
+        // A widget whose app was uninstalled has no provider any more. This also fills the info cache.
+        infos.clear()
+        save(_placed.value.filter { info(it.id) != null })
     }
 
     companion object {
@@ -94,6 +102,8 @@ class WidgetView(context: Context) : AppWidgetHostView(context) {
     var onDragEnd: ((dropped: Boolean) -> Unit)? = null
     /** The finger lifted after a hold without dragging (the menu stays open). */
     var onRelease: (() -> Unit)? = null
+    /** The size last sent to the widget, so it's only sent again when it changes (each send is a call into another process). */
+    var sentSize: Pair<Float, Float>? = null
     private var downX = 0f
     private var downY = 0f
     private var longPressed = false
@@ -121,6 +131,17 @@ class WidgetView(context: Context) : AppWidgetHostView(context) {
             }
         }
         return longPressed
+    }
+
+    /** Sees every event of the touch, unlike onInterceptTouchEvent (which Android stops calling once no child has
+     *  taken the touch): a swipe that moves, lifts or is taken by the home pages must always cancel the pending
+     *  hold, or it fires after the finger is gone (a "hold" nobody made, which could leave the pages stuck). */
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (!longPressed) when (ev.actionMasked) {
+            MotionEvent.ACTION_MOVE -> if (abs(ev.x - downX) > slop || abs(ev.y - downY) > slop) removeCallbacks(longPress)
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> removeCallbacks(longPress)
+        }
+        return super.dispatchTouchEvent(ev)
     }
 
     override fun onDetachedFromWindow() {

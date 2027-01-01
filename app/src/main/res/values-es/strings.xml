@@ -607,4 +607,9 @@
     <string name="glass_style">Cristal líquido</string>
     <string name="glass_style_desc">Paneles translúcidos esmerilados con un borde brillante. El fondo se difumina detrás del cajón de apps y de las carpetas abiertas (Android 12 o posterior).</string>
     <string name="glass_style_desc_low">Paneles translúcidos esmerilados con un borde brillante. En este teléfono el fondo no se difumina, para que vaya rápido.</string>
+    <string name="crash_reports">Informes de fallos</string>
+    <string name="crash_reports_note">Korvy guarda en este teléfono sus últimos fallos y bloqueos, con los pasos justo antes (nunca nombres de apps ni lo que escribiste). No se envía nada salvo que tú lo envíes, y puedes leerlo todo antes.</string>
+    <string name="crash_reports_none">No hay fallos ni bloqueos registrados.</string>
+    <string name="send_by_email">Enviar por correo</string>
+    <string name="close">Cerrar</string>
 </resources>

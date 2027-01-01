@@ -1,5 +1,6 @@
 package app.korvy.launcher.ui
 
+import app.korvy.launcher.platform.CrashLog
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.setValue
@@ -45,6 +46,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.heightIn
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.produceState
@@ -301,6 +304,7 @@ fun SettingsScreen(
                 Section(stringResource(R.string.help))
                 Row(Modifier.padding(horizontal = 20.dp)) {
                     TextButton(onClick = { vm.open(Screen.TUTORIAL) }, modifier = Modifier.testTag("show_tutorial")) { Text(stringResource(R.string.show_the_tour_again)) }
+                    CrashReportsButton()
                 }
                 Section(stringResource(R.string.about))
                 Row(Modifier.padding(horizontal = 20.dp)) {
@@ -390,7 +394,7 @@ private fun ContactsSetting(s: Settings, vm: LauncherViewModel) {
 /** Home grid columns and rows: Auto (fits the screen) or a fixed number; and whether the app list matches. */
 @Composable
 private fun GridSizeSetting(s: app.korvy.launcher.data.Settings, vm: LauncherViewModel) {
-    val (short, long) = remember { vm.screenDp() }
+    val (short, long) = remember { vm.lastScreenDp ?: vm.screenDp() }
     val (autoCols, autoRows) = remember(short, long) { app.korvy.launcher.core.GridSize.auto(short, long) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp).testTag("grid_size")) {
         Text(stringResource(R.string.grid_size), style = MaterialTheme.typography.titleSmall)
@@ -409,4 +413,44 @@ private fun GridSizeSetting(s: app.korvy.launcher.data.Settings, vm: LauncherVie
     }
     Toggle(stringResource(R.string.grid_match_drawer), stringResource(R.string.grid_match_drawer_detail),
         s.drawerMatchesHome, "toggle_match_drawer") { vm.setDrawerMatchesHome(it) }
+}
+
+/** Settings → Help → Crash reports: what's saved on this phone, shown in full, and sent only if the user chooses. */
+@Composable
+private fun CrashReportsButton() {
+    val context = LocalContext.current
+    val reports by CrashLog.reports.collectAsStateWithLifecycle()
+    var open by remember { mutableStateOf(false) }
+    TextButton(onClick = { open = true }, modifier = Modifier.testTag("crash_reports")) {
+        Text(stringResource(R.string.crash_reports) + if (reports.isNotEmpty()) " (${reports.size})" else "")
+    }
+    if (!open) return
+    val text = remember(reports) { CrashLog.text() }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = { open = false },
+        title = { Text(stringResource(R.string.crash_reports)) },
+        text = {
+            androidx.compose.foundation.layout.Column {
+                Text(stringResource(R.string.crash_reports_note), style = MaterialTheme.typography.bodySmall)
+                androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 8.dp))
+                if (reports.isEmpty()) Text(stringResource(R.string.crash_reports_none))
+                else androidx.compose.foundation.layout.Box(Modifier.heightIn(max = 320.dp).verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+                    Text(text, style = MaterialTheme.typography.bodySmall.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace),
+                        modifier = Modifier.testTag("crash_report_text"))
+                }
+            }
+        },
+        confirmButton = {
+            if (reports.isNotEmpty()) TextButton(onClick = {
+                runCatching { context.startActivity(android.content.Intent.createChooser(CrashLog.emailIntent(), null)) }
+                open = false
+            }, modifier = Modifier.testTag("crash_send")) { Text(stringResource(R.string.send_by_email)) }
+        },
+        dismissButton = {
+            Row {
+                if (reports.isNotEmpty()) TextButton(onClick = { CrashLog.deleteAll() }, modifier = Modifier.testTag("crash_delete")) { Text(stringResource(R.string.delete)) }
+                TextButton(onClick = { open = false }) { Text(stringResource(R.string.close)) }
+            }
+        },
+    )
 }

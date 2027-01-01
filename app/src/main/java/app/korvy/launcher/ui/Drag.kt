@@ -1,5 +1,6 @@
 package app.korvy.launcher.ui
 
+import app.korvy.launcher.platform.CrashLog
 import androidx.compose.runtime.key
 import androidx.compose.foundation.layout.Arrangement
 import app.korvy.launcher.R
@@ -88,9 +89,13 @@ class DragController(
     /** The home page on screen (set by the home pager), so a drop lands on that page. */
     var page: Int = 0
     /** A widget is being held (before any drag): the pages mustn't swipe, or a sideways drag never reaches it. */
-    var holding by mutableStateOf(false)
+    private var holdingState by mutableStateOf(false)
+    var holding: Boolean
+        get() = holdingState
+        set(v) { if (v != holdingState) CrashLog.log(if (v) "holding a widget" else "let go of a widget"); holdingState = v }
 
     fun start(app: AppEntry, fromCell: Int?, pos: Offset) {
+        CrashLog.log("started dragging " + when { app.key.startsWith(LauncherViewModel.WIDGET) -> "a widget"; HomeGrid.isFolder(app.key) -> "a folder"; else -> "an icon" })
         drag = DragInfo(app, fromCell, pos).also(onStart)
     }
 
@@ -126,11 +131,12 @@ class DragController(
 
     fun drop() {
         val d = drag ?: return
+        CrashLog.log(if (overRemove()) "dropped on remove" else "dropped on cell ${hoverCell()}${if (hoverCombine()) " (group)" else ""}")
         if (overRemove()) onRemove(d.app) else hoverCell()?.let { onDrop(d.app, it, d.fromCell, hoverCombine()) }
         drag = null
     }
 
-    fun cancel() { drag = null }
+    fun cancel() { if (drag != null) CrashLog.log("drag cancelled"); drag = null }
 }
 
 /**

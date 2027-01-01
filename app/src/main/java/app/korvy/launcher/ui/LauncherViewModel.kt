@@ -1,5 +1,6 @@
 package app.korvy.launcher.ui
 
+import app.korvy.launcher.platform.CrashLog
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import app.korvy.launcher.core.SmartOrder
@@ -281,7 +282,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // Navigation
-    fun open(s: Screen) { closeInstantly.value = false; _screen.value = s; if (s != Screen.HIDDEN) lockedListOpen.value = false }
+    fun open(s: Screen) { CrashLog.log("opened screen " + s.name.lowercase()); closeInstantly.value = false; _screen.value = s; if (s != Screen.HIDDEN) lockedListOpen.value = false }
     fun openSearch() { open(Screen.DRAWER); focusSearch.value++ }
     /** True when the last close should be instant (coming back from an app): no closing animation to tap through. */
     val closeInstantly = MutableStateFlow(false)
@@ -289,6 +290,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     val firstPageRequests = kotlinx.coroutines.flow.MutableStateFlow(0)
 
     fun goHome(instant: Boolean = false, pressedOnHome: Boolean = false) {
+        CrashLog.log(if (pressedOnHome) "home pressed" else "back to home")
         if (pressedOnHome && _screen.value == Screen.HOME && openFolder.value == null) firstPageRequests.value++
         // Only a close the user can see (from the list itself) animates. If the home screen is already the target
         // (e.g. coming back from an app), keep an earlier "instant" request: no frames have been drawn since.
@@ -303,6 +305,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     fun onStopped() { if (leftForApp) { leftForApp = false; goHome(instant = true) } }
 
     fun launch(app: AppEntry) {
+        CrashLog.log("launched an app") // never its name
         leftForApp = true
         runCatching { repo.launch(app) }
         // Never record hidden apps: they must not shape suggestions.
@@ -435,6 +438,10 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     fun setDrawerMatchesHome(v: Boolean) = save { la.settings.setDrawerMatchesHome(v) }
 
     /** This screen's portrait size in dp (short side, long side): the base for an automatic grid size. */
+    /** The last [screenDp], so screens can use it without asking Android again on the main thread. */
+    @Volatile var lastScreenDp: Pair<Int, Int>? = null
+        private set
+
     fun screenDp(): Pair<Int, Int> {
         // The whole display, including the status and navigation bars (displayMetrics leaves those out, which made
         // a Pixel 4a look like it only had room for 4 rows).
@@ -444,13 +451,15 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
         val (wPx, hPx) = if (android.os.Build.VERSION.SDK_INT >= 30) wm.maximumWindowMetrics.bounds.let { it.width() to it.height() }
             else android.util.DisplayMetrics().also { @Suppress("DEPRECATION") wm.defaultDisplay.getRealMetrics(it) }.let { it.widthPixels to it.heightPixels }
         val w = (wPx / density).toInt(); val h = (hPx / density).toInt()
-        return minOf(w, h) to maxOf(w, h)
+        return (minOf(w, h) to maxOf(w, h)).also { lastScreenDp = it }
     }
 
     /** Keeps the home grid at the chosen (or automatic) size; the saved layout is reflowed when it changes. */
     private fun applyGridSize() = viewModelScope.launch {
         settings.map { it.gridCols to it.gridRows }.distinctUntilChanged().collect { (c, r) ->
-            val (short, long) = screenDp()
+            // Off the main thread: on Android 10 reading the display can wait on a lock that loading app labels holds
+            // (an ANR on a Gionee P61).
+            val (short, long) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { screenDp() }
             val (cols, rows) = app.korvy.launcher.core.GridSize.choose(c, r, short, long)
             val g = la.settings.homeGrid.first() // the saved layout, never the default before it loads
             if (g.cols != cols || g.rows != rows) la.settings.setHomeGrid(g.resized(cols, rows).compact())

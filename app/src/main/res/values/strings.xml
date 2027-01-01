@@ -620,4 +620,9 @@
     <string name="glass_style">Liquid glass</string>
     <string name="glass_style_desc">See-through frosted panels with a bright edge. The background blurs behind the app drawer and open folders (Android 12 and newer).</string>
     <string name="glass_style_desc_low">See-through frosted panels with a bright edge. The background blur is off on this phone to keep it fast.</string>
+    <string name="crash_reports">Crash reports</string>
+    <string name="crash_reports_note">Korvy keeps its last few crashes and freezes on this phone, with the steps just before them (never app names or anything you typed). Nothing is sent unless you send it, and you can read it all first.</string>
+    <string name="crash_reports_none">No crashes or freezes recorded.</string>
+    <string name="send_by_email">Send by email</string>
+    <string name="close">Close</string>
 </resources>

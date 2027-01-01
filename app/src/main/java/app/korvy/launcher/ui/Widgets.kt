@@ -75,7 +75,10 @@ import kotlinx.coroutines.withContext
 fun HomeWidget(vm: LauncherViewModel, id: Int, cell: Int, rows: Int, width: androidx.compose.ui.unit.Dp, height: androidx.compose.ui.unit.Dp,
                drag: DragController, modifier: Modifier = Modifier) {
     val store = vm.widgets
-    val info = remember(id) { store.info(id) } ?: return
+    // Looked up off the main thread the first time: asking Android can stall long enough to freeze the home screen.
+    val info = androidx.compose.runtime.produceState(store.cachedInfo(id), id) {
+        if (value == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { store.info(id) }.getOrNull() }
+    }.value ?: return
     val context = LocalContext.current
     val label = remember(id) { info.loadLabel(context.packageManager) }
     var menu by remember { mutableStateOf(false) }
@@ -101,6 +104,8 @@ fun HomeWidget(vm: LauncherViewModel, id: Int, cell: Int, rows: Int, width: andr
             update = { v ->
                 // Tell the widget how much room it has so it lays itself out to fit.
                 val w = width.value - 8; val h = height.value - 8
+                if (v.sentSize == w to h) return@AndroidView
+                v.sentSize = w to h
                 if (Build.VERSION.SDK_INT >= 31) v.updateAppWidgetSize(Bundle(), listOf(SizeF(w, h)))
                 else @Suppress("DEPRECATION") v.updateAppWidgetSize(null, w.toInt(), h.toInt(), w.toInt(), h.toInt())
             },

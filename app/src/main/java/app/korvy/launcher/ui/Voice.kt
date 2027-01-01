@@ -136,8 +136,11 @@ fun VoiceSettingsScreen(s: Settings, vm: LauncherViewModel, onBack: () -> Unit) 
     var voiceQuery by remember { mutableStateOf("") }
     LaunchedEffect(s.ttsEngine) {
         speaker.configure(Speaker.Config(s.ttsEngine, s.ttsVoice, s.ttsRate, s.ttsPitch)); speaker.warmUp()
-        repeat(30) { if (speaker.isReady()) return@repeat; delay(100) }
-        voices = speaker.voices(); engines = speaker.engines()
+        for (i in 0 until 30) { if (speaker.isReady()) break; delay(100) }
+        // Off the main thread: until the voice engine has connected, asking for its voices waits for it (an ANR on an
+        // itel A50). Before it's ready the list stays empty rather than blocking.
+        if (speaker.isReady()) voices = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { speaker.voices() }
+        engines = speaker.engines()
     }
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).statusBarsPadding().navigationBarsPadding().testTag("voice_settings")) {
         Row(verticalAlignment = Alignment.CenterVertically) {

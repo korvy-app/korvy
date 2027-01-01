@@ -1,5 +1,6 @@
 package app.korvy.launcher.ui
 
+import app.korvy.launcher.platform.CrashLog
 import app.korvy.launcher.R
 import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
@@ -53,6 +54,7 @@ fun Root(vm: LauncherViewModel, host: Host) {
     val homeGrid by vm.homeGrid.collectAsStateWithLifecycle()
     val customModels by vm.customModels.collectAsStateWithLifecycle()
     val openFolder by vm.openFolder.collectAsStateWithLifecycle()
+    androidx.compose.runtime.LaunchedEffect(openFolder != null) { if (openFolder != null) CrashLog.log("folder opened") }
     val pro = proUnlocked(vm)
     val chat by vm.chat.collectAsStateWithLifecycle()
     val busy by vm.assistantBusy.collectAsStateWithLifecycle()
@@ -117,7 +119,7 @@ fun Root(vm: LauncherViewModel, host: Host) {
     val pageCount = maxOf(homeGrid.pages + spare, droppedOnPage.intValue)
     val pageCountState = androidx.compose.runtime.rememberUpdatedState(pageCount)
     val pager = androidx.compose.foundation.pager.rememberPagerState { pageCountState.value }
-    androidx.compose.runtime.LaunchedEffect(pager.currentPage) { vm.homePage = pager.currentPage }
+    androidx.compose.runtime.LaunchedEffect(pager.currentPage) { vm.homePage = pager.currentPage; CrashLog.log("home page ${pager.currentPage + 1} of ${pager.pageCount}") }
     val firstPage by vm.firstPageRequests.collectAsStateWithLifecycle()
     androidx.compose.runtime.LaunchedEffect(firstPage) { if (firstPage > 0) { if (animations) pager.animateScrollToPage(0) else pager.scrollToPage(0) } }
     /** 0 = first page … 1 = last page (follows the finger while swiping). */

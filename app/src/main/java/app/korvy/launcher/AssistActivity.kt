@@ -1,5 +1,6 @@
 package app.korvy.launcher
 
+import app.korvy.launcher.platform.CrashLog
 import app.korvy.launcher.R
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.res.stringResource
@@ -73,6 +74,7 @@ class AssistActivity : ComponentActivity() {
         enableEdgeToEdge(SystemBarStyle.dark(AColor.TRANSPARENT), SystemBarStyle.dark(AColor.TRANSPARENT))
         super.onCreate(savedInstanceState)
         val app = application as LauncherApp
+        CrashLog.log("assistant panel opened")
         takeScreen(intent)
         if (android.os.Build.VERSION.SDK_INT >= 26) window.decorView.importantForAutofill = android.view.View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
         Orientation.follow(this)
@@ -173,6 +175,7 @@ class AssistActivity : ComponentActivity() {
     /** Holding the power button again while the panel is open: listen again (over a possibly new screen). */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        CrashLog.log("assistant panel asked again")
         takeScreen(intent)
         mic.requestStart()
     }
